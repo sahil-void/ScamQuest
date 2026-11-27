@@ -436,7 +436,7 @@ window.canViewCertificate = isCertificateUnlocked;
 function showCertificateLockedToast(profile){
   var stats = getOperativeStats(profile);
   var needed = Math.max(0, CERT_UNLOCK_XP - stats.xp);
-  var msg = "Certificate Locked: You are currently Level " + stats.level + " (" + stats.xp + " XP). You need " + needed + " more XP (Level " + CERT_UNLOCK_LEVEL + ") to unlock and view your official Certificate of Participation.";
+  var msg = "Certificate Locked: You are currently Level " + stats.level + " (" + stats.xp + " XP). You need " + needed + " more XP (Level " + CERT_UNLOCK_LEVEL + ") to unlock and view your Certificate of Participation.";
   toast(msg, true);
   if(typeof SoundFX !== 'undefined' && SoundFX.alert) SoundFX.alert();
 }
@@ -1047,7 +1047,7 @@ var BADGE_DEFINITIONS = [
     image: 'assets/badges/badge_upi.png',
     whyAchieved: 'Awarded for successfully thwarting incoming UPI Collect requests, fraudulent QR payment codes, and VPA impersonation traps.',
     knowledgeGained: 'Core Golden Rule: UPI PIN is strictly required for debiting money, NEVER for receiving cashback, refunds, prizes, or incoming transfers.',
-    competencies: ['UPI PIN Authorization Rule', 'VPA Reverse DNS Verification', 'NPCI Collect Protection', 'QR Code Threat Triage'],
+    competencies: ['UPI PIN Authorization Rule', 'VPA Reverse DNS Verification', 'UPI Collect Protection', 'QR Code Threat Triage'],
     check: function(p){ 
       var c = (p.catCorrect && (p.catCorrect['UPI Fraud'] || p.catCorrect['UPI Extortion'])) || 0;
       return c >= 1 || (p.completedIds && p.completedIds.indexOf(34) !== -1);
@@ -1136,8 +1136,8 @@ var BADGE_DEFINITIONS = [
     desc: 'Reach Level 5 mastery in cyber defense',
     image: 'assets/badges/badge_cmd.png',
     whyAchieved: 'Awarded for achieving Cyber Commander rank status by progressing through verified threat neutralizations and cognitive simulations.',
-    knowledgeGained: 'Comprehensive mastery of national cyber defense protocols, cross-vector attack detection, forensic clue logging, and authenticated certificate eligibility.',
-    competencies: ['Advanced Incident Triage', 'National Cyber Standards', 'End-to-End Threat Neutralization', 'Certified Defense Master'],
+    knowledgeGained: 'Comprehensive mastery of cyber defense best practices, cross-vector attack detection, forensic clue logging, and authenticated certificate eligibility.',
+    competencies: ['Advanced Incident Triage', 'Cyber Safety Standards', 'End-to-End Threat Neutralization', 'Defense Master'],
     check: function(p){ 
       var xp = p.xp || 0;
       var lvl = Math.floor(xp / 100);
@@ -1212,7 +1212,7 @@ function openBadgeDetailModal(badgeId){
 
     '<div class="sq-badge-status-row">' +
       '<span class="sq-badge-status-badge ' + (unlocked ? 'unlocked' : 'locked') + '">' +
-        (unlocked ? '✓ UNLOCKED · OFFICIAL CREDENTIAL' : '🔒 REQUIREMENTS IN PROGRESS') +
+        (unlocked ? '✓ UNLOCKED · CERTIFICATE' : '🔒 REQUIREMENTS IN PROGRESS') +
       '</span>' +
       '<span class="sq-badge-date-text">' +
         (unlocked ? ('📅 Achieved: ' + esc(achievedDate) + ' (' + esc(metricVal) + ')') : ('🎯 Requirement: ' + esc(metricVal))) +
@@ -1283,10 +1283,10 @@ function injectCertificateModals(){
       
       <div style="margin-bottom: 16px;">
         <h2 style="font: 700 20px 'Chakra Petch', sans-serif; color: #ffffff; margin: 0 0 4px 0; letter-spacing: 1px; text-transform: uppercase;">
-          🛡 Official Certificate of Participation
+          🛡 Certificate of Participation
         </h2>
         <p style="color: #38bdf8; font-size: 13px; margin: 0; font-weight:600;">
-          This is an authentic, verified certificate belonging to the ScamQuest Training Registry.
+          This is a demo certificate belonging to the ScamQuest Demo Registry.
         </p>
       </div>
 
@@ -1304,12 +1304,12 @@ function injectCertificateModals(){
             has actively participated in the comprehensive cyber defense curriculum, gaining hands-on experience in detecting, analyzing, and mitigating cybersecurity attacks on PC and computer systems—including malware/Trojan defense, UPI payment fraud, KYC spoofing, and Phishing operations.
           </div>
           <div class="cert-overlay-court">
-            🛡 Verified Authentic • ScamQuest Training Registry Participation Certificate
+            🛡 Demo Project • ScamQuest Demo Registry Participation Certificate
           </div>
           <div class="cert-overlay-vid" id="certVerificationId">CERTIFICATE VERIFICATION ID: SQ-2026-9472</div>
           <div class="cert-overlay-center-verify">
             <span class="cert-verify-title">VERIFY CERTIFICATE</span>
-            <span class="cert-verify-sub">SCAMQUEST TRAINING REGISTRY: VERIFY.SCAMQUEST.IO</span>
+            <span class="cert-verify-sub">SCAMQUEST DEMO PROJECT • NOT AN OFFICIAL CREDENTIAL</span>
           </div>
         </div>
       </div>
@@ -1341,7 +1341,7 @@ function injectCertificateModals(){
         Congratulations, your certificate for participating in this has been generated.
       </p>
       <div class="cert-alert-vid-box">
-        Official Credential ID: <b id="certAlertVid">SQ-2026-XXXX</b>
+        Certificate ID: <b id="certAlertVid">SQ-2026-XXXX</b>
       </div>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
         <button type="button" class="btn-cyber" onclick="viewMyCertificateFromAlert()">
@@ -1361,10 +1361,10 @@ function injectCertificateModals(){
       
       <div style="margin-bottom: 20px;">
         <h2 style="font: 700 20px 'Chakra Petch', sans-serif; color: #ffffff; margin: 0 0 6px 0; letter-spacing: 1px; text-transform: uppercase;">
-          🛡 Certificate Authentication & Validation Portal
+          🛡 Certificate ID Lookup (Demo)
         </h2>
         <p style="color: #94a3b8; font-size: 13px; margin: 0; line-height: 1.5;">
-          Enter any official ScamQuest Certificate Verification ID (e.g. <code>SQ-2026-9472</code>) to verify authenticity and inspect the issued credential tier.
+          Enter a ScamQuest demo Certificate ID (e.g. <code>SQ-2026-9472</code>) to look up the demo certificate and its tier.
         </p>
       </div>
 
@@ -1372,7 +1372,7 @@ function injectCertificateModals(){
         <div class="verify-input-group">
           <input type="text" id="verifyCertInput" class="verify-input" placeholder="SQ-2026-XXXX" required autocomplete="off">
           <button type="submit" class="btn-cyber" id="btnVerifySubmit" style="white-space:nowrap;">
-            Verify Authenticity
+            Check Certificate ID
           </button>
         </div>
       </form>
@@ -1516,10 +1516,10 @@ function renderVerifySuccess(c){
   resBox.style.display = 'block';
   resBox.innerHTML = `
     <div class="verify-court-box">
-      <span class="verify-court-badge">✓ THIS IS A VERIFIED CERTIFICATE</span>
+      <span class="verify-court-badge">✓ THIS IS A CERTIFICATE</span>
       <h3 class="verify-court-title">ScamQuest Certificate Registry Verified</h3>
       <p class="verify-court-desc">
-        This is a verified certificate belonging to the ScamQuest Training Registry, issued under authenticated ScamQuest training protocol, aligned with NPCI / I4C awareness guidance.
+        This is a certificate belonging to the ScamQuest Demo Registry, issued for educational demo purposes only.
       </p>
     </div>
 
@@ -1538,13 +1538,13 @@ function renderVerifySuccess(c){
       </div>
       <div>
         <small style="color:#64748b; display:block; font-size:11px; text-transform:uppercase;">Court Registry Status</small>
-        <span style="color:#22c55e; font-weight:700;">AUTHENTIC (ScamQuest Registry)</span>
+        <span style="color:#22c55e; font-weight:700;">VALID DEMO CERTIFICATE</span>
       </div>
     </div>
 
-    <!-- Immediately Open & Display Verified Certificate -->
+    <!-- Immediately Open & Display Certificate -->
     <div class="cert-canvas-wrap" style="margin: 16px 0;">
-      <img src="assets/certificate_base.png" class="cert-bg-img" alt="Verified Certificate" onerror="this.src='assets/certificate_template.png'">
+      <img src="assets/certificate_base.png" class="cert-bg-img" alt="Certificate" onerror="this.src='assets/certificate_template.png'">
       <div class="cert-dynamic-overlay">
         <div class="cert-overlay-header-sub">CYBER DEFENSE INITIATIVE</div>
         <div class="cert-overlay-title">CERTIFICATE OF PARTICIPATION</div>
@@ -1556,14 +1556,14 @@ function renderVerifySuccess(c){
           has actively participated in the comprehensive cyber defense curriculum, gaining hands-on experience in detecting, analyzing, and mitigating cybersecurity attacks on PC and computer systems—including malware/Trojan defense, UPI payment fraud, KYC spoofing, and Phishing operations.
         </div>
         <div class="cert-overlay-court">
-          🛡 Verified Authentic • ScamQuest Training Registry Participation Certificate
+          🛡 Demo Project • ScamQuest Demo Registry Participation Certificate
         </div>
         <div class="cert-overlay-vid">
           CERTIFICATE VERIFICATION ID: ${esc(c.verification_id)}
         </div>
         <div class="cert-overlay-center-verify">
           <span class="cert-verify-title">VERIFY CERTIFICATE</span>
-          <span class="cert-verify-sub">SCAMQUEST TRAINING REGISTRY: VERIFY.SCAMQUEST.IO</span>
+          <span class="cert-verify-sub">SCAMQUEST DEMO PROJECT • NOT AN OFFICIAL CREDENTIAL</span>
         </div>
       </div>
     </div>
@@ -1592,7 +1592,7 @@ function renderVerifySuccess(c){
     };
   }
   if(typeof SoundFX !== 'undefined') SoundFX.success();
-  // Auto-open the verified certificate modal so user inspects the full certificate directly
+  // Auto-open the certificate modal so user inspects the full certificate directly
   setTimeout(function(){
     closeVerifyCertModal();
     openCertificateModal(c);
@@ -1621,7 +1621,7 @@ function submitVerifyCertificate(e){
     .then(function(data){
       if(btn){
         btn.disabled = false;
-        btn.textContent = "Verify Authenticity";
+        btn.textContent = "Check Certificate ID";
       }
       if(!resBox) return;
 
@@ -1668,7 +1668,7 @@ function submitVerifyCertificate(e){
     .catch(function(){
       if(btn){
         btn.disabled = false;
-        btn.textContent = "Verify Authenticity";
+        btn.textContent = "Check Certificate ID";
       }
       // Offline fallback lookup for pre-seeded certificates:
       if(vid === 'SQ-2026-9472' || vid.includes('9472')){
@@ -1734,7 +1734,7 @@ function renderCertificateThumbnail(imgEl, cert){
 
     ctx.font = "500 8px 'Plus Jakarta Sans', sans-serif";
     ctx.fillStyle = "#94a3b8";
-    ctx.fillText("Authenticated to Operative:", 300, 105);
+    ctx.fillText("Awarded to:", 300, 105);
 
     ctx.font = "800 18px 'Chakra Petch', sans-serif";
     ctx.fillStyle = "#ffffff";
@@ -1753,7 +1753,7 @@ function renderCertificateThumbnail(imgEl, cert){
 
     ctx.font = "600 7px 'JetBrains Mono', monospace";
     ctx.fillStyle = "#22c55e";
-    ctx.fillText("VERIFIED • SCAMQUEST TRAINING REGISTRY", 300, 260);
+    ctx.fillText("VERIFIED • SCAMQUEST DEMO REGISTRY", 300, 260);
 
     ctx.fillStyle = "#38bdf8";
     ctx.fillText("ID: " + vid, 300, 275);
@@ -1879,12 +1879,12 @@ function downloadCertificatePNG(){
     ctx.fillText("experience in detecting, analyzing, and mitigating cybersecurity attacks on PC and computer", 1024, 656);
     ctx.fillText("systems—including malware/Trojan defense, UPI payment fraud, KYC spoofing, and Phishing operations.", 1024, 692);
 
-    // 7. ScamQuest Training & Central Registry Validation Subtext
+    // 7. ScamQuest Training & Demo Registry Validation Subtext
     ctx.font = "700 17px 'JetBrains Mono', monospace, Courier";
     ctx.fillStyle = "#22c55e";
     ctx.shadowColor = "rgba(34,197,94,0.4)";
     ctx.shadowBlur = 8;
-    ctx.fillText("Verified Authentic • ScamQuest Training Registry Participation Certificate", 1024, 765);
+    ctx.fillText("Demo Project • ScamQuest Demo Registry Participation Certificate", 1024, 765);
 
     // 8. Verification ID (Bottom Left)
     ctx.textAlign = "left";
@@ -1901,7 +1901,7 @@ function downloadCertificatePNG(){
     ctx.fillText("VERIFY CERTIFICATE", 1024, 1030);
     ctx.font = "700 13px 'JetBrains Mono', monospace, Courier";
     ctx.fillStyle = "#38bdf8";
-    ctx.fillText("SCAMQUEST TRAINING REGISTRY: VERIFY.SCAMQUEST.IO", 1024, 1058);
+    ctx.fillText("SCAMQUEST DEMO PROJECT • NOT AN OFFICIAL CREDENTIAL", 1024, 1058);
 
     // Export PNG
     var link = document.createElement("a");

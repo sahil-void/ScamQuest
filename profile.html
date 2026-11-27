@@ -698,7 +698,7 @@ textarea.form-control {
           </div>
           <div class="stat-box">
             <small>Missions Completed</small>
-            <b id="statMissions">0 / 100</b>
+            <b id="statMissions">0 / 135</b>
             <div class="stat-meta">National Catalog</div>
           </div>
           <div class="stat-box">
@@ -721,18 +721,18 @@ textarea.form-control {
         </div>
       </div>
 
-      <!-- Card 1.5: Official Certificate of Participation Showcase -->
+      <!-- Card 1.5: Certificate of Participation Showcase -->
       <div class="profile-card profile-cert-card" id="profileCertSection" style="display:none;">
         <div class="section-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
-            <h2 class="section-title">🛡 Official Certificate of Participation</h2>
-            <p class="section-desc">National Cyber Defense Training Credential • Authenticated by ScamQuest Central Registry</p>
+            <h2 class="section-title">🛡 Certificate of Participation</h2>
+            <p class="section-desc">ScamQuest Demo Participation Certificate • Not an credential</p>
           </div>
-          <span class="cert-badge-status" id="profileCertStatusBadge">VERIFIED &amp; AUTHENTIC</span>
+          <span class="cert-badge-status" id="profileCertStatusBadge">DEMO CERTIFICATE</span>
         </div>
 
         <div class="profile-cert-layout">
-          <div class="profile-cert-thumb" id="profileCertThumb" onclick="handleCertCardClick()" title="Official Certificate of Participation">
+          <div class="profile-cert-thumb" id="profileCertThumb" onclick="handleCertCardClick()" title="Certificate of Participation">
             <img src="assets/certificate_base.png" alt="ScamQuest Certificate Thumbnail" onerror="this.src='assets/certificate_template.png'">
             <div class="thumb-hover-overlay" id="certThumbHover">
               <span style="font-size:20px;">🔍</span>
@@ -751,7 +751,7 @@ textarea.form-control {
                 <b id="profileCertRecipient">Investigator</b>
               </div>
               <div class="cert-meta-box">
-                <small>Certified Defense Tier</small>
+                <small>Defense Tier</small>
                 <b id="profileCertRank" style="color:#ffb020;">CADET INITIATE (LV 0)</b>
               </div>
               <div class="cert-meta-box">
@@ -759,14 +759,14 @@ textarea.form-control {
                 <b id="profileCertVid" style="font-family:'JetBrains Mono',monospace; color:#38bdf8; font-size:13px;">SQ-2026-9472</b>
               </div>
               <div class="cert-meta-box">
-                <small>Compliance Standard</small>
-                <b id="profileCertCompliance" style="color:#22c55e; font-size:12px;">NPCI / I4C-aligned training</b>
+                <small>Certificate Type</small>
+                <b id="profileCertCompliance" style="color:#22c55e; font-size:12px;">Demo training participation</b>
               </div>
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;" id="profileCertActions">
               <button type="button" class="btn-cyber" id="btnViewProfileCert" onclick="handleCertCardClick()">
-                📜 View Official Certificate
+                📜 View Certificate
               </button>
               <button type="button" class="btn-outline" id="btnDownloadProfileCert" onclick="handleCertDownloadClick()">
                 📥 Download Certificate (PNG)
@@ -806,10 +806,10 @@ textarea.form-control {
             <input type="text" id="inputProfileName" class="form-control" placeholder="e.g. Sahil_99, CyberSherlock, AlexHunter">
           </div>
 
-          <!-- Official Certificate Recipient Legal Name (Once-in-a-Lifetime Lock) -->
+          <!-- Certificate Recipient Legal Name (Once-in-a-Lifetime Lock) -->
           <div class="form-group" id="profileLegalNameGroup" style="grid-column: 1 / -1; margin-top: 6px; display:none;">
             <label for="inputLegalName">
-              Official Certificate Legal Name <small>(Printed on your ScamQuest Certificate of Participation)</small>
+              Certificate Legal Name <small>(Printed on your ScamQuest Certificate of Participation)</small>
             </label>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <input type="text" id="inputLegalName" class="form-control" style="flex:1; min-width:240px;" placeholder="e.g. Sahil Sharma">
@@ -818,10 +818,10 @@ textarea.form-control {
               </button>
             </div>
             <div id="legalNameLockBadge" style="display:none;" class="legal-lock-badge">
-              🔒 OFFICIALLY LOCKED &amp; VERIFIED FOR CERTIFICATE
+              🔒 LOCKED FOR CERTIFICATE
             </div>
             <div class="cert-name-disclaimer">
-              ⚠ <strong>Forensic Credential Rule:</strong> To prevent certificate duplication and fraudulent re-issuance, your Official Certificate Legal Name can only be registered or changed <strong>ONCE</strong> in a lifetime. Once locked into the ScamQuest Central Registry, it cannot be modified again.
+              ⚠ <strong>Forensic Credential Rule:</strong> To prevent certificate duplication and fraudulent re-issuance, your Certificate Legal Name can only be registered or changed <strong>ONCE</strong> in a lifetime. Once locked into the ScamQuest Demo Registry, it cannot be modified again.
             </div>
           </div>
 
@@ -1050,10 +1050,10 @@ textarea.form-control {
     <div class="sq-footer-col">
       <h4>ScamQuest Cyber Defense</h4>
       <p>
-        Interactive National Cyber-Fraud Awareness & Simulation Platform. Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
+        Interactive Cyber-Fraud Awareness Simulation (Demo Project). Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
       </p>
       <div class="sq-footer-badge">
-        <span>🛡 Aligned with I4C / 1930 Guidance • Offline Resilient</span>
+        <span>🛡 Educational Demo • Offline Resilient</span>
       </div>
     </div>
 
@@ -1072,7 +1072,7 @@ textarea.form-control {
     </div>
 
     <div class="sq-footer-col">
-      <h4>Official Safety Resources</h4>
+      <h4>Safety Resources</h4>
       <ul class="sq-footer-links">
         <li><a href="tel:1930">National Cyber Crime Helpline: <b>1930</b></a></li>
         <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in (Reporting Portal)</a></li>
@@ -1090,13 +1090,13 @@ textarea.form-control {
         <li><span>Dataset:</span> <span>Adaption AI (135 Scenarios)</span></li>
         <li><span>Storage:</span> <span>Local SQLite / Offline DB</span></li>
         <li><span>Privacy:</span> <span>Zero Remote Harvesting</span></li>
-        <li><span>Simulation:</span> <span>NPCI UPI & Telecom Guard</span></li>
+        <li><span>Simulation:</span> <span>UPI & Telecom Fraud Drills</span></li>
       </ul>
     </div>
   </div>
 
   <div class="sq-footer-bottom">
-    <span>© 2026 ScamQuest Project — Built for National Cyber Defense & Awareness.</span>
+    <span>© 2026 ScamQuest — Educational demo project. Not an official or government product.</span>
     <span>Operational Status: All 100 Missions Online • Port: 8080</span>
   </div>
 </footer>
@@ -1229,7 +1229,7 @@ function renderProfileDetails(){
   if(statLvEl) statLvEl.textContent = level;
   
   var statMissionsEl = safeGetElement("statMissions");
-  if(statMissionsEl) statMissionsEl.textContent = done + " / 100";
+  if(statMissionsEl) statMissionsEl.textContent = done + " / 135";
   
   var statStreakEl = safeGetElement("statStreak");
   if(statStreakEl) statStreakEl.textContent = currentProfile.maxStreak || currentProfile.streak || 0;
@@ -1319,7 +1319,7 @@ function renderProfileDetails(){
       pComp.textContent = "Requires Level 5 to Verify";
       pComp.style.color = "var(--mu, #8ea3bf)";
     }
-    if(btnView) btnView.textContent = "🔒 View Official Certificate";
+    if(btnView) btnView.textContent = "🔒 View Certificate";
     if(btnDl) btnDl.textContent = "🔒 Download Certificate (PNG)";
     if(btnCopy) btnCopy.textContent = "🔒 Copy Verification ID";
     return;
@@ -1359,7 +1359,7 @@ function renderProfileDetails(){
 
   if(certBadge){
     certBadge.className = "cert-badge-status";
-    certBadge.textContent = "VERIFIED & AUTHENTIC";
+    certBadge.textContent = "DEMO CERTIFICATE";
   }
   if(certThumb){
     certThumb.classList.remove("locked");
@@ -1381,10 +1381,10 @@ function renderProfileDetails(){
     pVid.style.color = "#38bdf8";
   }
   if(pComp){
-    pComp.textContent = "NPCI / I4C-aligned training";
+    pComp.textContent = "Demo training participation";
     pComp.style.color = "#22c55e";
   }
-  if(btnView) btnView.textContent = "📜 View Official Certificate";
+  if(btnView) btnView.textContent = "📜 View Certificate";
   if(btnDl) btnDl.textContent = "📥 Download Certificate (PNG)";
   if(btnCopy) btnCopy.textContent = "📋 Copy Verification ID";
 }

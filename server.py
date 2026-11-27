@@ -156,7 +156,7 @@ def init_db():
     )
     """)
 
-    # 6. Certificates Table (Registry of Authentic Credentials)
+    # 6. Certificates Table (Registry of Credentials)
     cur.execute("""
     CREATE TABLE IF NOT EXISTS certificates (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1089,7 +1089,7 @@ class ScamQuestHandler(SimpleHTTPRequestHandler):
             
             if is_locked and existing_legal and existing_legal.lower() != new_legal_name.lower():
                 self.send_json_response({
-                    "error": "Official Certificate Legal Name is permanently locked and cannot be modified again to prevent credential fraud.",
+                    "error": "Certificate Legal Name is permanently locked and cannot be modified again to prevent credential fraud.",
                     "legal_name": existing_legal,
                     "name_locked": True
                 }, 403)

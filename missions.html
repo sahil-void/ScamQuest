@@ -2283,10 +2283,10 @@ h1,h2,h3,.hd{font-family:"Chakra Petch",Inter,sans-serif;margin:0;font-weight:70
     <div class="sq-footer-col">
       <h4>ScamQuest Cyber Defense</h4>
       <p>
-        Interactive National Cyber-Fraud Awareness & Simulation Platform. Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
+        Interactive Cyber-Fraud Awareness Simulation (Demo Project). Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
       </p>
       <div class="sq-footer-badge">
-        <span>🛡 Aligned with I4C / 1930 Guidance • Offline Resilient</span>
+        <span>🛡 Educational Demo • Offline Resilient</span>
       </div>
     </div>
 
@@ -2305,7 +2305,7 @@ h1,h2,h3,.hd{font-family:"Chakra Petch",Inter,sans-serif;margin:0;font-weight:70
     </div>
 
     <div class="sq-footer-col">
-      <h4>Official Safety Resources</h4>
+      <h4>Safety Resources</h4>
       <ul class="sq-footer-links">
         <li><a href="tel:1930">National Cyber Crime Helpline: <b>1930</b></a></li>
         <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in (Reporting Portal)</a></li>
@@ -2323,13 +2323,13 @@ h1,h2,h3,.hd{font-family:"Chakra Petch",Inter,sans-serif;margin:0;font-weight:70
         <li><span>Dataset:</span> <span>Adaption AI (135 Scenarios)</span></li>
         <li><span>Storage:</span> <span>Local SQLite / Offline DB</span></li>
         <li><span>Privacy:</span> <span>Zero Remote Harvesting</span></li>
-        <li><span>Simulation:</span> <span>NPCI UPI & Telecom Guard</span></li>
+        <li><span>Simulation:</span> <span>UPI & Telecom Fraud Drills</span></li>
       </ul>
     </div>
   </div>
 
   <div class="sq-footer-bottom">
-    <span>© 2026 ScamQuest Project — Built for National Cyber Defense & Awareness.</span>
+    <span>© 2026 ScamQuest — Educational demo project. Not an official or government product.</span>
     <span>Operational Status: All 135 Missions Online • Port: 8080</span>
   </div>
 </footer>
@@ -9795,7 +9795,7 @@ function renderInteractiveScenarioText(s){
     h += '</button>';
     h += '<div class="sq-upi-keypad-box" id="sqUpiKeypadBox" style="display:none">';
     h += '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">';
-    h += '    <span style="font-size:11px;font-family:monospace;color:#94a3b8">⚡ NPCI UPI 2.0 PROTOCOL</span>';
+    h += '    <span style="font-size:11px;font-family:monospace;color:#94a3b8">⚡ UPI 2.0 PROTOCOL</span>';
     h += '    <button class="sq-sim-browser-close" id="btnCloseKeypad">✕ Cancel</button>';
     h += '  </div>';
     h += '  <div style="font-family:Chakra Petch,sans-serif;font-size:14px;color:#f8fafc;font-weight:700">ENTER 4-DIGIT UPI PIN</div>';
@@ -10799,7 +10799,7 @@ function showResult(correct, xp, scenario, time, allEvidence, isTrapSelected, tr
   box.className = correct ? "res" : "res bad";
   
   if(isLegit){
-    $("resultTitle").textContent = correct ? "🎯 Verified Authentic!" : (time<=0 ? "⏱ Time's Up!" : "⚠️ False Alarm Triggered!");
+    $("resultTitle").textContent = correct ? "🎯 Correct!" : (time<=0 ? "⏱ Time's Up!" : "⚠️ False Alarm Triggered!");
   } else {
     $("resultTitle").textContent = correct ? "🎯 Threat Neutralized!" : (time<=0 ? "⏱ Time's Up!" : (isTrapSelected ? "⚠️ Cognitive Trap Sprung!" : "❌ Wrong Decision!"));
   }
@@ -11447,9 +11447,9 @@ var INTERACTIVE_PILOTS = {
       },
       "NODE_PIN_KEYPAD": {
         "nodeId": "NODE_PIN_KEYPAD",
-        "viewTitle": "NPCI UPI PIN Verification",
+        "viewTitle": "UPI PIN Verification",
         "isTerminal": false,
-        "systemPrompt": "NPCI Security Screen: You are about to authorize an outbound DEBIT of ₹15,000. Review the warning carefully.",
+        "systemPrompt": "UPI Security Screen: You are about to authorize an outbound DEBIT of ₹15,000. Review the warning carefully.",
         "availableActions": [
           {
             "actionId": "ACT_CANCEL_PIN",
@@ -11546,7 +11546,7 @@ var INTERACTIVE_PILOTS = {
         "Immediately decline any unsolicited collect request from unknown buyers.",
         "Share only your UPI ID or mobile number to receive funds — never approve an incoming payment request.",
         "Verify all transactions directly in your official banking/UPI app transaction history.",
-        "Report fraudulent VPAs immediately to NPCI and cybercrime.gov.in (Helpline 1930)."
+        "Report fraudulent VPAs immediately to your bank and cybercrime.gov.in (Helpline 1930)."
       ],
       "unsafeActions": [
         "Clicking 'Pay' on incoming collect requests sent by prospective buyers.",
@@ -12544,7 +12544,7 @@ function renderPilot34Content(pilot, node, nodeId, isTerminal){
     h += '    </div>';
   } else if(nodeId === "NODE_PIN_KEYPAD"){
     h += '    <div class="sq-npci-header">';
-    h += '      <span style="font-family:Chakra Petch;font-weight:700;color:#f8fafc">NPCI BHARAT UPI</span>';
+    h += '      <span style="font-family:Chakra Petch;font-weight:700;color:#f8fafc">UPI SECURE PAY</span>';
     h += '      <span style="font-size:10px;color:#94a3b8">STATE BANK OF INDIA - XX4092</span>';
     h += '    </div>';
     h += '    <div class="sq-npci-tricolor"></div>';

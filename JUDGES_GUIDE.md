@@ -58,7 +58,7 @@ Built from real Indian and global cyber-fraud typologies:
 - Interactive evidence extraction: Tap suspicious VPAs, forged headers, and deceptive URLs to extract forensic indicators before making tactical choices.
 
 ### 4. Digital Credentialing & Registry
-- Aligned with national cyber-safety guidance (1930 / NPCI / I4C awareness); this is a training participation certificate, not an official government credential.
+- This is a demo participation certificate for a project, not an official or government credential.
 - Each certificate receives a unique verification ID (e.g. `SQ-2026-8801`) stored in the SQLite central registry.
 - Supports high-resolution certificate rendering, PNG export, and real-time verification lookup.
 
@@ -102,7 +102,7 @@ ScamQuest_Judge_Package/
 │
 └── assets/                 # Production multimedia assets
     ├── cyber_ambient_track.mp3   # Authentic command-center background soundtrack
-    ├── certificate_base.png      # High-res authentic certificate template
+    ├── certificate_base.png      # High-res certificate template
     ├── certificate_template.png  # Secondary certificate template
     └── badges/                   # 9 Forensic Milestone Badge Graphics
         ├── badge_1st.png   # First Case Accomplished
@@ -123,8 +123,8 @@ ScamQuest_Judge_Package/
 1. **Start Server**: Double-click `start_server.bat` $\rightarrow$ browser opens at `http://127.0.0.1:8080`.
 2. **Examine Senior Evaluator (`/profile`)**:
    - Click the **SENIOR EVALUATOR** card (`NSOC_Evaluator`).
-   - Observe Level 5 status, 5 completed missions, and the unlocked **Official Certificate of Participation**.
-   - Click **View Official Certificate** to inspect the authentic credential (`SQ-2026-8801`).
+   - Observe Level 5 status, 5 completed missions, and the unlocked **Certificate of Participation**.
+   - Click **View Certificate** to inspect the credential (`SQ-2026-8801`).
    - Click any badge in the **Investigator Badges** grid to view forensic criteria, knowledge gained, and date achieved.
 3. **Examine Fresh Operative (`/profile`)**:
    - Log out and click **FRESH OPERATIVE** (`Investigator_Zero`).
