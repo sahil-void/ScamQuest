@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('scamquest_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    if(t === 'light'){
+      var r = document.documentElement.style;
+      var p = ["#e11d48", "#d97706", "#f8fafc", "#ffffff", "#e2e8f0"];
+      ["g","r","bg","pn","ln"].forEach(function(n,j){ r.setProperty("--" + n, p[j]); });
+    }
+  } catch(e){}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamQuest – Player Cognitive Dashboard & Progression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cyber_theme.css">
+<style>
+.prog-header { padding: 30px 0 20px; }
+.prog-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+@media(min-width: 768px) {
+  .prog-summary-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.summary-card {
+  background: var(--pn);
+  border: 1px solid var(--ln);
+  padding: 18px;
+  position: relative;
+}
+.summary-card small {
+  font-size: 11px;
+  color: var(--mu);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.summary-card b {
+  font: 700 24px "Chakra Petch";
+  color: var(--g);
+}
+.prog-sections-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 50px;
+}
+@media(min-width: 860px) {
+  .prog-sections-grid { grid-template-columns: 1.2fr 1fr; }
+}
+.prog-box {
+  background: var(--pn);
+  border: 1px solid var(--ln);
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+.prog-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 40px; height: 3px;
+  background: var(--g);
+  box-shadow: 0 0 10px var(--g);
+}
+.mastery-item {
+  margin-bottom: 16px;
+}
+.mastery-header {
+  display: flex;
+  justify-content: space-between;
+  font: 600 12px "Chakra Petch";
+  margin-bottom: 6px;
+}
+.mastery-bar-bg {
+  height: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--ln);
+  overflow: hidden;
+  transform: skewX(-12deg);
+}
+.mastery-bar-fill {
+  height: 100%;
+  background: var(--g);
+  box-shadow: 0 0 12px var(--g);
+  transition: width .8s ease-in-out;
+}
+.vector-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--ln);
+  font: 600 11px "Chakra Petch";
+  margin: 3px;
+  color: var(--mu);
+}
+.vector-tag.high {
+  border-color: var(--r);
+  color: var(--r);
+  background: rgba(255, 59, 92, 0.1);
+}
+.vector-tag.low {
+  border-color: var(--g);
+  color: var(--g);
+}
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.badge-chip {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--ln);
+  padding: 12px 8px;
+  text-align: center;
+  transition: .2s;
+}
+.badge-chip.unlocked {
+  border-color: var(--g);
+  box-shadow: 0 0 14px var(--gl);
+}
+.badge-chip.locked {
+  border-style: dashed;
+}
+.badge-chip.locked .sq-badge-img {
+  filter: grayscale(85%) contrast(0.8);
+  opacity: 0.55;
+}
+.badge-icon {
+  font: 700 16px "Chakra Petch";
+  color: var(--g);
+  margin-bottom: 4px;
+}
+.badge-name {
+  font: 600 11px "Chakra Petch";
+  color: var(--tx, #fff);
+  line-height: 1.2;
+}
+.badge-desc {
+  font-size: 10px;
+  color: var(--mu);
+  margin-top: 4px;
+  display: none;
+}
+</style>
+</head>
+<body>
+<div class="floor"></div>
+
+<!-- Top Sticky Navbar -->
+<div class="top" id="topNav">
+  <div class="logo"><a href="/" style="color:inherit;text-decoration:none">Scam<b>Quest</b></a></div>
+  <div class="nav-links" id="navLinks">
+    <a href="/" class="nav-item" id="nav-home">Home</a>
+    <a href="/missions" class="nav-item" id="nav-missions">Missions</a>
+    <a href="/library" class="nav-item" id="nav-library">Scam Library</a>
+    <a href="/progress" class="nav-item" id="nav-progress">Progress</a>
+    <a href="/safety" class="nav-item" id="nav-safety">Safety Guide</a>
+  </div>
+  <div class="nav-right">
+    <div class="xpm"><span class="lv" id="lv">LV 1</span><div class="bar"><i id="xb"></i></div><span id="xt">0 XP</span></div>
+    <a href="/profile" class="nav-account-btn" id="nav-profile" title="Investigator Profile"><span class="acc-indicator"></span><span id="profileBtn">NSOC_Evaluator</span></a>
+    <button class="mb nav-settings-btn" id="btnSettingsToggle" aria-label="System Settings" title="System Settings"><span id="soundNavIcon">🔊</span> <span class="gear-icon">⚙️</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 3-Step Micro-Guide Banner (Obvious Next Steps) -->
+  <div class="sq-micro-guide" id="sqMicroGuide">
+    <div class="sq-guide-step">
+      <span class="sq-step-num">1</span>
+      <div class="sq-step-body">
+        <b>Spot Red Flag</b>
+        <span>Scan phone screen alerts & indicators</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">2</span>
+      <div class="sq-step-body">
+        <b>Inspect Evidence</b>
+        <span>Tap suspicious VPAs, links & files</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">3</span>
+      <div class="sq-step-body">
+        <b>Pick Safe Move</b>
+        <span>Decline, block, or report 1930</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="prog-header">
+    <h1 style="font-size: 28px; margin-bottom: 6px;">Investigator Cognitive Dashboard</h1>
+    <p style="color: var(--mu); margin: 0;">Real-time Cognitive Bayesian Knowledge Tracing (CBKT) tracking scam category mastery and psychological vulnerability vectors.</p>
+  </div>
+
+  <!-- Summary Metric Chips -->
+  <div class="prog-summary-grid">
+    <div class="summary-card">
+      <small>Investigator Level</small>
+      <b id="pLevel">LV 0</b>
+    </div>
+    <div class="summary-card">
+      <small>Total XP</small>
+      <b id="pXp">0 XP</b>
+    </div>
+    <div class="summary-card">
+      <small>Missions Solved</small>
+      <b id="pMissions">0 / 100</b>
+    </div>
+    <div class="summary-card">
+      <small>Accuracy Rate</small>
+      <b id="pAccuracy">0%</b>
+    </div>
+  </div>
+
+  <!-- Detailed CBKT Analytics -->
+  <div class="prog-sections-grid">
+    <!-- Category Mastery Radar -->
+    <div class="prog-box">
+      <h3 style="font-size: 18px; margin: 0 0 4px;">Scam Category Mastery (CBKT)</h3>
+      <p style="font-size: 12px; color: var(--mu); margin: 0 0 20px;">Probabilistic knowledge state updated per telemetry event using Bayesian updating.</p>
+
+      <div class="mastery-item">
+        <div class="mastery-header"><span>UPI Fraud & QR Deception</span><span id="mValUPI">0%</span></div>
+        <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="mBarUPI" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="mastery-item">
+        <div class="mastery-header"><span>Phishing & Credential Harvesting</span><span id="mValPhish">0%</span></div>
+        <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="mBarPhish" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="mastery-item">
+        <div class="mastery-header"><span>Digital Arrest Coercion</span><span id="mValArrest">0%</span></div>
+        <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="mBarArrest" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="mastery-item">
+        <div class="mastery-header"><span>Fake KYC & Identity Theft</span><span id="mValKyc">0%</span></div>
+        <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="mBarKyc" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="mastery-item">
+        <div class="mastery-header"><span>Job / Sunk-Cost Task Scams</span><span id="mValJob">0%</span></div>
+        <div class="mastery-bar-bg"><div class="mastery-bar-fill" id="mBarJob" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="pacing-engine-box" style="margin-top: 24px; padding: 12px; font-size: 11px;">
+        <b>Pacing Engine:</b> Recommends scenarios within your Zone of Proximal Development (ZPD) to target identified learning gaps without frustrating repetition.
+      </div>
+    </div>
+
+    <!-- Psychological Vulnerability Vectors & Badges -->
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <!-- Vulnerability Vectors -->
+      <div class="prog-box">
+        <h3 style="font-size: 18px; margin: 0 0 4px;">Psychological Vectors</h3>
+        <p style="font-size: 12px; color: var(--mu); margin: 0 0 16px;">Vulnerability sensitivity calibrated across 7 cognitive exploitation angles.</p>
+
+        <div>
+          <span class="vector-tag low">Authority Compliance: LOW</span>
+          <span class="vector-tag low">Urgency Bias: LOW</span>
+          <span class="vector-tag low">Intimidation Fear: LOW</span>
+          <span class="vector-tag low">Greed / Sunk Cost: LOW</span>
+          <span class="vector-tag low">Biometric Sharing: LOW</span>
+          <span class="vector-tag low">APK Sideloading: LOW</span>
+        </div>
+
+        <div style="margin-top: 16px; font-size: 12px; color: var(--mu); line-height: 1.4;">
+          <b>Forensic Thoroughness:</b> <span style="color:var(--g)">94%</span> (Player verifies evidence clues before submitting decisions).
+        </div>
+      </div>
+
+      <!-- Badges Gallery -->
+      <div class="prog-box">
+        <h3 style="font-size: 18px; margin: 0 0 4px;">Achievements Gallery (9 Badges)</h3>
+        <p style="font-size: 12px; color: var(--mu); margin: 0 0 12px;">Milestones earned during active cyber threat investigations.</p>
+
+        <div class="badges-grid" id="badgesContainer">
+          <div class="badge-chip unlocked"><div class="badge-icon">[1ST]</div><div class="badge-name">First Case</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[EYE]</div><div class="badge-name">Sharp Eye</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[STR]</div><div class="badge-name">Streak x3</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[UPI]</div><div class="badge-name">UPI Shield</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[LEO]</div><div class="badge-name">Arrest Def</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[KYC]</div><div class="badge-name">KYC Guard</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[TRJ]</div><div class="badge-name">Trojan Bane</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[ESC]</div><div class="badge-name">Sunk-Cost Esc</div></div>
+          <div class="badge-chip unlocked"><div class="badge-icon">[CMD]</div><div class="badge-name">Commander</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shared Footer -->
+<footer class="sq-footer" id="mainFooter">
+  <div class="sq-footer-grid">
+    <div class="sq-footer-col">
+      <h4>ScamQuest Cyber Defense</h4>
+      <p>
+        Interactive National Cyber-Fraud Awareness & Simulation Platform. Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
+      </p>
+      <div class="sq-footer-badge">
+        <span>🛡 Aligned with I4C / 1930 Guidance • Offline Resilient</span>
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Navigation</h4>
+      <ul class="sq-footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/missions">Flagship Pilot Missions</a></li>
+        <li><a href="/library#library-scenarios">135 Scenarios Catalog</a></li>
+        <li><a href="/library">Scam Typology Library</a></li>
+        <li><a href="/progress">Cognitive Analytics Radar</a></li>
+        <li><a href="/safety">4 Golden Rules Guide</a></li>
+        <li><a href="/profile">Investigator Profile</a></li>
+        <li><a href="javascript:void(0)" onclick="openVerifyCertModal()">Verify Certificate</a></li>
+      </ul>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Official Safety Resources</h4>
+      <ul class="sq-footer-links">
+        <li><a href="tel:1930">National Cyber Crime Helpline: <b>1930</b></a></li>
+        <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in (Reporting Portal)</a></li>
+        <li><a href="/safety">Golden Hour Fraud Protocol</a></li>
+      </ul>
+      <div class="sq-helpline-box">
+        <b>Emergency Advisory:</b> Never enter your UPI PIN to receive funds. Law enforcement and banks never issue digital arrests via video calls.
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>System & Integrity</h4>
+      <ul class="sq-system-specs">
+        <li><span>Engine:</span> <span>Deterministic CBKT</span></li>
+        <li><span>Dataset:</span> <span>Adaption AI (135 Scenarios)</span></li>
+        <li><span>Storage:</span> <span>Local SQLite / Offline DB</span></li>
+        <li><span>Privacy:</span> <span>Zero Remote Harvesting</span></li>
+        <li><span>Simulation:</span> <span>NPCI UPI & Telecom Guard</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sq-footer-bottom">
+    <span>© 2026 ScamQuest Project — Built for National Cyber Defense & Awareness.</span>
+    <span>Operational Status: All 100 Missions Online • Port: 8080</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="shared_nav.js"></script>
+<script>
+function renderProgressPage(){
+  var p = currentProfile || {
+    username: 'Guest_Operative',
+    xp: 0,
+    totalMissions: 0,
+    correctMissions: 0,
+    streak: 0,
+    completedIds: []
+  };
+
+  // Render 9 dynamic badges with real cropped image assets and telemetry counters
+  if(typeof renderBadgesGrid === 'function'){
+    renderBadgesGrid("badgesContainer", p);
+  }
+  var xp = p.xp || 0;
+  var level = Math.floor(xp / 100);
+  $("pLevel").textContent = "LV " + level;
+  $("pXp").textContent = xp + " XP";
+  var done = p.completedIds ? p.completedIds.length : (p.totalMissions || 0);
+  $("pMissions").textContent = done + " / 100";
+  
+  var total = p.totalMissions || 0;
+  var correct = p.correctMissions || 0;
+  var acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+  $("pAccuracy").textContent = acc + "%";
+  
+  // Try fetching backend analytics if connected
+  fetch('/api/adaption/analytics')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.category_mastery){
+        var cm = data.category_mastery;
+        var upi = Math.round((cm['UPI Fraud'] || 0.0) * 100);
+        var phish = Math.round((cm['Phishing'] || 0.0) * 100);
+        var arrest = Math.round((cm['Digital Arrest'] || 0.0) * 100);
+        var kyc = Math.round((cm['Impersonation'] || 0.0) * 100);
+        var job = Math.round((cm['UPI Extortion'] || 0.0) * 100);
+        
+        $("mValUPI").textContent = upi + "%";
+        $("mBarUPI").style.width = upi + "%";
+        $("mValPhish").textContent = phish + "%";
+        $("mBarPhish").style.width = phish + "%";
+        $("mValArrest").textContent = arrest + "%";
+        $("mBarArrest").style.width = arrest + "%";
+        $("mValKyc").textContent = kyc + "%";
+        $("mBarKyc").style.width = kyc + "%";
+        $("mValJob").textContent = job + "%";
+        $("mBarJob").style.width = job + "%";
+      }
+    }).catch(function(){});
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  renderProgressPage();
+});
+</script>
+</body>
+</html>

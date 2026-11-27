@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('scamquest_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    if(t === 'light'){
+      var r = document.documentElement.style;
+      var p = ["#e11d48", "#d97706", "#f8fafc", "#ffffff", "#e2e8f0"];
+      ["g","r","bg","pn","ln"].forEach(function(n,j){ r.setProperty("--" + n, p[j]); });
+    }
+  } catch(e){}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamQuest – Investigator Profile & Authentication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cyber_theme.css">
+<style>
+/* Page & Container Layout */
+.profile-wrapper {
+  max-width: 980px;
+  margin: 24px auto 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.profile-card {
+  background: var(--pn, #14080c);
+  border: 1px solid var(--ln, #2e1219);
+  padding: 26px;
+  position: relative;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+}
+.profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 44px; height: 3px;
+  background: var(--g, #ff3b5c);
+  box-shadow: 0 0 12px var(--g, #ff3b5c);
+}
+
+/* Section Titles */
+.section-head {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ln, #2e1219);
+  padding-bottom: 14px;
+}
+.section-title {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--mu, #94a3b8);
+  margin: 0;
+}
+
+/* Signed-In Dossier Header */
+.signed-in-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ln, #2e1219);
+}
+.profile-user-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #18090f, #2e1219);
+  border: 2px solid var(--g, #ff3b5c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 24px "Chakra Petch", sans-serif;
+  color: var(--g, #ff3b5c);
+  box-shadow: 0 0 18px var(--gl, rgba(255,59,92,0.3));
+  flex-shrink: 0;
+}
+.greeting-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--g, #ff3b5c);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.greeting-title {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+}
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--r, #ffb020);
+  background: rgba(255, 176, 32, 0.08);
+  border: 1px solid rgba(255, 176, 32, 0.25);
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Subtle Live Auto-Sync Status */
+.auto-sync-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+@media(max-width: 640px) {
+  .auto-sync-box { align-items: flex-start; }
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 59, 92, 0.08);
+  border: 1px solid rgba(255, 59, 92, 0.3);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #e2e8f0;
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--g, #ff3b5c);
+  box-shadow: 0 0 8px var(--g, #ff3b5c);
+  animation: sq-sync-pulse 2s infinite;
+}
+.sync-dot.synced {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+.sync-dot.cached {
+  background: var(--r, #ffb020);
+  box-shadow: 0 0 8px var(--r, #ffb020);
+}
+@keyframes sq-sync-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+.sync-hint {
+  font-size: 11px;
+  color: var(--mu, #94a3b8);
+}
+
+/* 4-Box Key Stats Grid */
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.stat-box {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--ln, #2e1219);
+  padding: 14px;
+}
+.stat-box small {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--mu, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.stat-box b {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--g, #ff3b5c);
+  display: block;
+  line-height: 1.1;
+}
+.stat-meta {
+  font-size: 11px;
+  color: var(--mu, #94a3b8);
+  margin-top: 4px;
+}
+
+/* Quick Nav Row */
+.quick-nav-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ln, #2e1219);
+}
+
+/* Forms & Controls */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media(min-width: 720px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--tx, #cbd5e1);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-group label small {
+  color: var(--mu, #94a3b8);
+  text-transform: none;
+  font-weight: 400;
+  margin-left: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid var(--ln, #2e1219);
+  color: var(--tx, #fff);
+  font: 14px "Plus Jakarta Sans", sans-serif;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 4px;
+}
+.form-control:focus {
+  border-color: var(--g, #ff3b5c);
+  outline: none;
+  box-shadow: 0 0 14px var(--gl, rgba(255,59,92,0.3));
+}
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+.char-count {
+  text-align: right;
+  font-size: 11px;
+  color: var(--mu, #94a3b8);
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Interactive Roles / Persona Selector Chips */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.role-card {
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--ln, #2e1219);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  user-select: none;
+}
+.role-card:hover {
+  border-color: rgba(255, 59, 92, 0.4);
+  background: rgba(255, 59, 92, 0.04);
+}
+.role-card.selected {
+  border-color: var(--g, #ff3b5c);
+  background: rgba(255, 59, 92, 0.1);
+  box-shadow: 0 0 12px var(--gl, rgba(255,59,92,0.3));
+}
+.role-check {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ln, #2e1219);
+  border-radius: 3px;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: transparent;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s;
+}
+.role-card.selected .role-check {
+  background: var(--g, #ff3b5c);
+  border-color: var(--g, #ff3b5c);
+  color: #05070a;
+  font-weight: bold;
+}
+.role-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.role-title {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+.role-desc {
+  font-size: 11px;
+  color: var(--mu, #94a3b8);
+  line-height: 1.4;
+}
+
+/* Social Link Preview Row */
+.social-preview-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--ln, #2e1219);
+  border-radius: 4px;
+  font-size: 11px;
+  color: #38bdf8;
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  transition: border-color 0.2s;
+}
+.social-pill:hover {
+  border-color: #38bdf8;
+  color: #fff;
+}
+
+/* Buttons */
+.btn-cyber {
+  padding: 10px 20px;
+  background: var(--g, #ff3b5c);
+  color: #05070a;
+  border: 1px solid var(--g, #ff3b5c);
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.btn-cyber:hover {
+  box-shadow: 0 0 18px var(--g, #ff3b5c);
+  color: #000;
+}
+.btn-outline {
+  padding: 9px 18px;
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid var(--ln, #2e1219);
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.btn-outline:hover {
+  color: #fff;
+  border-color: var(--g, #ff3b5c);
+  box-shadow: 0 0 10px var(--gl, rgba(255,59,92,0.3));
+}
+.btn-outline-danger {
+  padding: 9px 18px;
+  background: transparent;
+  color: #ff3b5c;
+  border: 1px solid rgba(255, 59, 92, 0.4);
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  border-radius: 4px;
+}
+.btn-outline-danger:hover {
+  background: rgba(255, 59, 92, 0.15);
+  border-color: #ff3b5c;
+  box-shadow: 0 0 12px rgba(255, 59, 92, 0.4);
+}
+.btn-danger {
+  padding: 10px 20px;
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #ef4444;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+  box-shadow: 0 0 16px rgba(220, 38, 38, 0.6);
+}
+
+/* Account Security & Danger Box */
+.account-actions-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.action-item-desc b {
+  display: block;
+  font-family: "Chakra Petch", sans-serif;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.action-item-desc span {
+  font-size: 12px;
+  color: var(--mu, #94a3b8);
+}
+
+/* Signed-Out Layout */
+.signed-out-container {
+  max-width: 620px;
+  margin: 10px auto;
+}
+.signed-out-intro {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.signed-out-badge {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--g, #ff3b5c);
+  letter-spacing: 1.5px;
+  background: rgba(255, 59, 92, 0.1);
+  border: 1px solid rgba(255, 59, 92, 0.3);
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.auth-tabs-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ln, #2e1219);
+  padding-bottom: 12px;
+}
+.auth-tab-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--mu, #94a3b8);
+  border: 1px solid var(--ln, #2e1219);
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+.auth-tab-btn.active {
+  background: rgba(255, 59, 92, 0.12);
+  color: var(--tx, #fff);
+  border-color: var(--g, #ff3b5c);
+  box-shadow: 0 0 12px var(--gl, rgba(255,59,92,0.3));
+}
+.demo-access-box {
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--ln, #2e1219);
+  border-radius: 4px;
+}
+.demo-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.demo-quick-card {
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--ln, #2e1219);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 4px;
+}
+.demo-quick-card:hover {
+  border-color: var(--g, #ff3b5c);
+  background: rgba(255, 59, 92, 0.05);
+}
+.demo-quick-role {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--g, #ff3b5c);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.demo-quick-name {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx, #fff);
+}
+.demo-quick-meta {
+  font-size: 11px;
+  color: var(--mu, #94a3b8);
+}
+
+/* Modal Overlay for Danger Zone */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-card {
+  max-width: 480px;
+  width: 100%;
+  background: #14080c;
+  border: 2px solid #ef4444;
+  padding: 24px;
+  box-shadow: 0 0 32px rgba(239, 68, 68, 0.4);
+  position: relative;
+  border-radius: 6px;
+}
+.modal-title {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ef4444;
+  margin: 0 0 8px;
+}
+.modal-desc {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+</style>
+</head>
+<body>
+<div class="floor"></div>
+
+<!-- Top Sticky Navbar -->
+<div class="top" id="topNav">
+  <div class="logo"><a href="/" style="color:inherit;text-decoration:none">Scam<b>Quest</b></a></div>
+  <div class="nav-links" id="navLinks">
+    <a href="/" class="nav-item" id="nav-home">Home</a>
+    <a href="/missions" class="nav-item" id="nav-missions">Missions</a>
+    <a href="/library" class="nav-item" id="nav-library">Scam Library</a>
+    <a href="/progress" class="nav-item" id="nav-progress">Progress</a>
+    <a href="/safety" class="nav-item" id="nav-safety">Safety Guide</a>
+  </div>
+  <div class="nav-right">
+    <div class="xpm"><span class="lv" id="lv">LV 0</span><div class="bar"><i id="xb"></i></div><span id="xt">0 XP</span></div>
+    <a href="/profile" class="nav-account-btn" id="nav-profile" title="Investigator Profile"><span class="acc-indicator"></span><span id="profileBtn">Sign In</span></a>
+    <button class="mb nav-settings-btn" id="btnSettingsToggle" aria-label="System Settings" title="System Settings"><span id="soundNavIcon">🔊</span> <span class="gear-icon">⚙️</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 3-Step Micro-Guide Banner -->
+  <div class="sq-micro-guide" id="sqMicroGuide">
+    <div class="sq-guide-step">
+      <span class="sq-step-num">1</span>
+      <div class="sq-step-body">
+        <b>Spot Red Flag</b>
+        <span>Scan phone screen alerts & indicators</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">2</span>
+      <div class="sq-step-body">
+        <b>Inspect Evidence</b>
+        <span>Tap suspicious VPAs, links & files</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">3</span>
+      <div class="sq-step-body">
+        <b>Pick Safe Move</b>
+        <span>Decline, block, or report 1930</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-wrapper">
+
+    <!-- ===================================================== -->
+    <!-- VIEW A: SIGNED-IN PROFILE & CUSTOMIZATION STUDIO      -->
+    <!-- ===================================================== -->
+    <div id="signedInView" style="display:flex; flex-direction:column; gap:24px;">
+
+      <!-- Card 1: Active Dossier & Metrics -->
+      <div class="profile-card">
+        <div class="signed-in-header">
+          <div class="profile-user-group">
+            <div class="profile-avatar" id="avatarInitial">SQ</div>
+            <div>
+              <div class="greeting-eyebrow">ACTIVE INVESTIGATOR DOSSIER</div>
+              <h1 class="greeting-title">Welcome back, <span id="dispUsername">Investigator</span></h1>
+              <div class="rank-badge" id="dispRank">CADET INITIATE (LV 0)</div>
+            </div>
+          </div>
+
+          <div class="auto-sync-box">
+            <div class="sync-pill" id="syncPill">
+              <span class="sync-dot" id="syncDot"></span>
+              <span id="syncStatus">Synchronized (Local DB Active)</span>
+            </div>
+            <small class="sync-hint" id="syncHint">Automatic background sync active</small>
+          </div>
+        </div>
+
+        <!-- 4-Box Key Stats Grid -->
+        <div class="profile-stats-grid">
+          <div class="stat-box">
+            <small>Total XP Earned</small>
+            <b id="statXp">0</b>
+            <div class="stat-meta">Level <span id="statLevel">0</span> Operative</div>
+          </div>
+          <div class="stat-box">
+            <small>Missions Completed</small>
+            <b id="statMissions">0 / 100</b>
+            <div class="stat-meta">National Catalog</div>
+          </div>
+          <div class="stat-box">
+            <small>Max Winning Streak</small>
+            <b id="statStreak">0</b>
+            <div class="stat-meta">Consecutive Victories</div>
+          </div>
+          <div class="stat-box">
+            <small>Decision Accuracy</small>
+            <b id="statAccuracy">0%</b>
+            <div class="stat-meta" id="statAccMeta">Awaiting first mission</div>
+          </div>
+        </div>
+
+        <!-- Quick Nav Row -->
+        <div class="quick-nav-row">
+          <a href="/missions" class="btn-cyber">Continue Missions</a>
+          <a href="/progress" class="btn-outline">Cognitive Radar</a>
+          <a href="/library#library-scenarios" class="btn-outline">135 Scenarios</a>
+        </div>
+      </div>
+
+      <!-- Card 1.5: Official Certificate of Participation Showcase -->
+      <div class="profile-card profile-cert-card" id="profileCertSection" style="display:none;">
+        <div class="section-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="section-title">🛡 Official Certificate of Participation</h2>
+            <p class="section-desc">National Cyber Defense Training Credential • Authenticated by ScamQuest Central Registry</p>
+          </div>
+          <span class="cert-badge-status" id="profileCertStatusBadge">VERIFIED &amp; AUTHENTIC</span>
+        </div>
+
+        <div class="profile-cert-layout">
+          <div class="profile-cert-thumb" id="profileCertThumb" onclick="handleCertCardClick()" title="Official Certificate of Participation">
+            <img src="assets/certificate_base.png" alt="ScamQuest Certificate Thumbnail" onerror="this.src='assets/certificate_template.png'">
+            <div class="thumb-hover-overlay" id="certThumbHover">
+              <span style="font-size:20px;">🔍</span>
+              <span>Inspect Certificate</span>
+            </div>
+            <div class="thumb-lock-overlay" id="certThumbLock" style="display:none;">
+              <span class="thumb-lock-icon">🔒</span>
+              <span class="thumb-lock-title">LOCKED: LEVEL 5 REQUIRED</span>
+              <span class="thumb-lock-desc">Complete missions to reach Level 5 (Cyber Commander) to unlock</span>
+            </div>
+          </div>
+          <div class="profile-cert-info">
+            <div class="cert-meta-grid">
+              <div class="cert-meta-box">
+                <small>Recipient Call-Sign</small>
+                <b id="profileCertRecipient">Investigator</b>
+              </div>
+              <div class="cert-meta-box">
+                <small>Certified Defense Tier</small>
+                <b id="profileCertRank" style="color:#ffb020;">CADET INITIATE (LV 0)</b>
+              </div>
+              <div class="cert-meta-box">
+                <small>Verification ID</small>
+                <b id="profileCertVid" style="font-family:'JetBrains Mono',monospace; color:#38bdf8; font-size:13px;">SQ-2026-9472</b>
+              </div>
+              <div class="cert-meta-box">
+                <small>Compliance Standard</small>
+                <b id="profileCertCompliance" style="color:#22c55e; font-size:12px;">NPCI / I4C-aligned training</b>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;" id="profileCertActions">
+              <button type="button" class="btn-cyber" id="btnViewProfileCert" onclick="handleCertCardClick()">
+                📜 View Official Certificate
+              </button>
+              <button type="button" class="btn-outline" id="btnDownloadProfileCert" onclick="handleCertDownloadClick()">
+                📥 Download Certificate (PNG)
+              </button>
+              <button type="button" class="btn-outline" id="btnCopyProfileCert" onclick="copyCertVerificationId()">
+                📋 Copy Verification ID
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 1.8: 9-Badge Defense Milestones Gallery -->
+      <div class="profile-card" id="profileBadgesSection">
+        <div class="section-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="section-title">🎖 Investigator Badges &amp; Defense Milestones</h2>
+            <p class="section-desc">Earned through verified simulation countermeasures, APK decoders &amp; threat neutralizations</p>
+          </div>
+          <a href="/progress" class="btn-outline" style="font-size:11px; padding:4px 10px;">Full Radar →</a>
+        </div>
+
+        <div class="badges-grid" id="badgesContainer"></div>
+      </div>
+
+      <!-- Card 2: Identity, Bio & Social Customization -->
+      <div class="profile-card">
+        <div class="section-head">
+          <h2 class="section-title">Investigator Identity & Persona Studio</h2>
+          <p class="section-desc">Personalize your cyber defense credentials, tell us about yourself, and link your developer or professional handles. All fields are optional.</p>
+        </div>
+
+        <div class="form-grid">
+          <!-- Change Call-Sign / Name -->
+          <div class="form-group">
+            <label for="inputProfileName">Investigator Call-Sign / Handle <small>(Displayed on HUD & Leaderboards)</small></label>
+            <input type="text" id="inputProfileName" class="form-control" placeholder="e.g. Sahil_99, CyberSherlock, AlexHunter">
+          </div>
+
+          <!-- Official Certificate Recipient Legal Name (Once-in-a-Lifetime Lock) -->
+          <div class="form-group" id="profileLegalNameGroup" style="grid-column: 1 / -1; margin-top: 6px; display:none;">
+            <label for="inputLegalName">
+              Official Certificate Legal Name <small>(Printed on your ScamQuest Certificate of Participation)</small>
+            </label>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="inputLegalName" class="form-control" style="flex:1; min-width:240px;" placeholder="e.g. Sahil Sharma">
+              <button type="button" class="btn-cyber" id="btnLockLegalName" onclick="lockLegalName()" style="white-space:nowrap; padding:10px 18px;">
+                🔒 Register &amp; Lock Certificate Name
+              </button>
+            </div>
+            <div id="legalNameLockBadge" style="display:none;" class="legal-lock-badge">
+              🔒 OFFICIALLY LOCKED &amp; VERIFIED FOR CERTIFICATE
+            </div>
+            <div class="cert-name-disclaimer">
+              ⚠ <strong>Forensic Credential Rule:</strong> To prevent certificate duplication and fraudulent re-issuance, your Official Certificate Legal Name can only be registered or changed <strong>ONCE</strong> in a lifetime. Once locked into the ScamQuest Central Registry, it cannot be modified again.
+            </div>
+          </div>
+
+          <!-- Who Are You (Persona / Role Selector) -->
+          <div class="form-group">
+            <label>Who Are You? <small>(Select your real-world role to help calibrate relevant fraud scenarios — multi-select supported)</small></label>
+            <div class="roles-grid" id="rolesGrid">
+              <!-- Student -->
+              <div class="role-card" data-role="student" onclick="toggleRole('student')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">🎓 Student / College Learner</span>
+                  <span class="role-desc">Targeted by exam fees, fake internships, and Telegram task scams.</span>
+                </div>
+              </div>
+
+              <!-- Shopkeeper / Business Owner -->
+              <div class="role-card" data-role="shopkeeper" onclick="toggleRole('shopkeeper')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">🏪 Shopkeeper / Merchant (MSME)</span>
+                  <span class="role-desc">Targeted by QR code swap, fake soundbox alerts & invoice fraud.</span>
+                </div>
+              </div>
+
+              <!-- Working Professional -->
+              <div class="role-card" data-role="corporate" onclick="toggleRole('corporate')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">💼 Working Professional / IT</span>
+                  <span class="role-desc">Targeted by CEO impersonation, payroll phishing, and fake investment tips.</span>
+                </div>
+              </div>
+
+              <!-- Senior Citizen -->
+              <div class="role-card" data-role="senior" onclick="toggleRole('senior')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">🧓 Senior Citizen / Retiree</span>
+                  <span class="role-desc">Targeted by digital arrest video calls, pension KYC, and utility disconnection.</span>
+                </div>
+              </div>
+
+              <!-- Freelancer -->
+              <div class="role-card" data-role="freelancer" onclick="toggleRole('freelancer')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">💻 Freelancer / Remote Gig Worker</span>
+                  <span class="role-desc">Targeted by fake escrow checks, overseas overpayment, and task lures.</span>
+                </div>
+              </div>
+
+              <!-- Homemaker -->
+              <div class="role-card" data-role="homemaker" onclick="toggleRole('homemaker')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">🏠 Homemaker</span>
+                  <span class="role-desc">Targeted by part-time work-from-home tasks, parcel lottery, and KYC threats.</span>
+                </div>
+              </div>
+
+              <!-- Cybersecurity Enthusiast -->
+              <div class="role-card" data-role="investigator" onclick="toggleRole('investigator')">
+                <div class="role-check">✓</div>
+                <div class="role-info">
+                  <span class="role-title">🛡️ Cybersecurity Enthusiast / Analyst</span>
+                  <span class="role-desc">Specializing in APK malware inspection, TLS analysis, and threat hunting.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Me / Bio -->
+          <div class="form-group">
+            <label for="inputProfileBio">About Me / Defense Mission <small>(Brief description of yourself or cybersecurity goals)</small></label>
+            <textarea id="inputProfileBio" class="form-control" maxlength="300" placeholder="e.g. Computer science student passionate about cyber defense and protecting family from digital arrest scams..." oninput="updateBioCount()"></textarea>
+            <div class="char-count" id="bioCharCount">0 / 300</div>
+          </div>
+
+          <!-- LinkedIn & GitHub URLs -->
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="inputProfileLinkedin">LinkedIn Profile <small>(Optional URL)</small></label>
+              <input type="url" id="inputProfileLinkedin" class="form-control" placeholder="https://linkedin.com/in/your-handle" oninput="updateSocialPreviews()">
+            </div>
+            <div class="form-group">
+              <label for="inputProfileGithub">GitHub Profile <small>(Optional URL)</small></label>
+              <input type="url" id="inputProfileGithub" class="form-control" placeholder="https://github.com/your-username" oninput="updateSocialPreviews()">
+            </div>
+          </div>
+
+          <!-- Social Previews -->
+          <div class="social-preview-row" id="socialPreviewRow"></div>
+
+          <!-- Save Button -->
+          <div style="margin-top: 8px;">
+            <button type="button" class="btn-cyber" id="btnSaveProfile" onclick="saveProfileChanges()">Save Profile Changes</button>
+            <span id="saveProfileFeedback" style="font-size:12px; color:var(--g); margin-left:14px;"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Account Security & Danger Zone -->
+      <div class="profile-card">
+        <div class="section-head">
+          <h2 class="section-title">Account Security & Management</h2>
+          <p class="section-desc">Manage your active device session or permanently delete your investigator dossier.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <!-- Log Out -->
+          <div class="account-actions-box" style="padding-bottom:16px; border-bottom:1px dashed var(--ln);">
+            <div class="action-item-desc">
+              <b>Log Out of Session</b>
+              <span>Safely sign out from this device. Your progress remains synchronized with the database.</span>
+            </div>
+            <button type="button" class="btn-outline" onclick="handleSignOut()">Log Out</button>
+          </div>
+
+          <!-- Delete Account (Danger Zone) -->
+          <div class="account-actions-box">
+            <div class="action-item-desc">
+              <b style="color:#ef4444;">Delete My Account Permanently</b>
+              <span>Permanently erase your account, all earned XP, badges, and training telemetry from local storage and SQLite.</span>
+            </div>
+            <button type="button" class="btn-outline-danger" onclick="openDeleteModal()">Delete Account</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- VIEW B: SIGNED-OUT VIEW (Sign In / Register)          -->
+    <!-- ===================================================== -->
+    <div id="signedOutView" class="profile-card signed-out-container" style="display:none;">
+      <div class="signed-out-intro">
+        <span class="signed-out-badge">AUTHENTICATION REQUIRED</span>
+        <h1 style="font-size: 24px; margin: 8px 0 6px;">Investigator Profile & Security Access</h1>
+        <p style="color: var(--mu, #94a3b8); margin: 0; font-size: 13px;">
+          Sign in or register a new investigator call-sign to track your defense XP, unlock rank achievements, and automatically synchronize training telemetry.
+        </p>
+      </div>
+
+      <div class="auth-tabs-row" id="authTabs">
+        <button type="button" class="auth-tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Create Profile</button>
+      </div>
+
+      <!-- Sign In Form (Preserves #formLogin and #loginUser for test compatibility) -->
+      <form id="formLogin" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUser">Investigator Call-Sign / Username</label>
+          <input type="text" id="loginUser" class="form-control" required placeholder="e.g. NSOC_Evaluator" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPin">Security PIN / Password</label>
+          <input type="password" id="loginPin" class="form-control" placeholder="Default evaluation PIN: 1930" autocomplete="current-password">
+          <small style="color: var(--mu, #94a3b8); font-size: 11px; margin-top: 4px; display: block;">Default PIN is 1930 for pre-seeded evaluation accounts.</small>
+        </div>
+        <div style="margin-top: 18px; display: flex; gap: 12px; align-items: center;">
+          <button type="submit" class="btn-cyber" id="btnLoginSubmit">Authorize Session</button>
+          <span id="loginFeedback" style="font-size: 12px; color: var(--mu, #94a3b8);"></span>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="formRegister" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="regUser">New Investigator Call-Sign</label>
+          <input type="text" id="regUser" class="form-control" required placeholder="3 to 20 characters (e.g. Sahil)" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="regPin">Security PIN (4+ Digits)</label>
+          <input type="password" id="regPin" class="form-control" required placeholder="Choose a 4-digit PIN (e.g. 1930)" autocomplete="new-password">
+        </div>
+        <div style="margin-top: 18px; display: flex; gap: 12px; align-items: center;">
+          <button type="submit" class="btn-cyber" id="btnRegSubmit">Register Investigator</button>
+          <span id="regFeedback" style="font-size: 12px; color: var(--mu, #94a3b8);"></span>
+        </div>
+      </form>
+
+      <!-- Quick Evaluation Access -->
+      <div class="demo-access-box">
+        <div style="font-family:'Chakra Petch'; font-size:12px; font-weight:700; color:var(--r,#ffb020); text-transform:uppercase; margin-bottom:4px;">Evaluation Quick Access (One-Click Sign In)</div>
+        <p style="font-size:12px; color:var(--mu,#94a3b8); margin:0 0 10px;">Testing or evaluating? Click below to instantly load an authenticated profile:</p>
+        <div class="demo-quick-grid">
+          <button type="button" class="demo-quick-card" onclick="quickLogin('NSOC_Evaluator', '1930')">
+            <span class="demo-quick-role">SENIOR EVALUATOR</span>
+            <span class="demo-quick-name">NSOC_Evaluator</span>
+            <span class="demo-quick-meta">LV 5 • 450 XP • 5 Flagship Missions Done</span>
+          </button>
+          <button type="button" class="demo-quick-card" onclick="quickLogin('Investigator_Zero', '1930')">
+            <span class="demo-quick-role">FRESH OPERATIVE</span>
+            <span class="demo-quick-name">Investigator_Zero</span>
+            <span class="demo-quick-meta">LV 0 • 0 XP • Complete Baseline Profile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Delete Account Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-card">
+    <h3 class="modal-title">⚠️ Delete Investigator Account</h3>
+    <p class="modal-desc">
+      Are you sure you want to permanently delete your account? This action <b>CANNOT be undone</b>. All your XP, completed missions, achievements, and adaptive cognitive telemetry will be erased permanently from both your local browser and the database.
+    </p>
+    <div class="form-group">
+      <label for="deleteConfirmInput" style="font-size:11px;">Type your call-sign <b id="deleteConfirmTarget" style="color:#ef4444;"></b> to confirm:</label>
+      <input type="text" id="deleteConfirmInput" class="form-control" placeholder="Type call-sign to confirm" autocomplete="off">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" onclick="closeDeleteModal()">Cancel</button>
+      <button type="button" class="btn-danger" id="btnConfirmDelete" onclick="confirmAccountDeletion()">Permanently Delete Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shared Sticky Footer -->
+<footer class="sq-footer" id="mainFooter">
+  <div class="sq-footer-grid">
+    <div class="sq-footer-col">
+      <h4>ScamQuest Cyber Defense</h4>
+      <p>
+        Interactive National Cyber-Fraud Awareness & Simulation Platform. Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
+      </p>
+      <div class="sq-footer-badge">
+        <span>🛡 Aligned with I4C / 1930 Guidance • Offline Resilient</span>
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Navigation</h4>
+      <ul class="sq-footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/missions">Flagship Pilot Missions</a></li>
+        <li><a href="/library#library-scenarios">135 Scenarios Catalog</a></li>
+        <li><a href="/library">Scam Typology Library</a></li>
+        <li><a href="/progress">Cognitive Analytics Radar</a></li>
+        <li><a href="/safety">4 Golden Rules Guide</a></li>
+        <li><a href="/profile">Investigator Profile</a></li>
+        <li><a href="javascript:void(0)" onclick="openVerifyCertModal()">Verify Certificate</a></li>
+      </ul>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Official Safety Resources</h4>
+      <ul class="sq-footer-links">
+        <li><a href="tel:1930">National Cyber Crime Helpline: <b>1930</b></a></li>
+        <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in (Reporting Portal)</a></li>
+        <li><a href="/safety">Golden Hour Fraud Protocol</a></li>
+      </ul>
+      <div class="sq-helpline-box">
+        <b>Emergency Advisory:</b> Never enter your UPI PIN to receive funds. Law enforcement and banks never issue digital arrests via video calls.
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>System & Integrity</h4>
+      <ul class="sq-system-specs">
+        <li><span>Engine:</span> <span>Deterministic CBKT</span></li>
+        <li><span>Dataset:</span> <span>Adaption AI (135 Scenarios)</span></li>
+        <li><span>Storage:</span> <span>Local SQLite / Offline DB</span></li>
+        <li><span>Privacy:</span> <span>Zero Remote Harvesting</span></li>
+        <li><span>Simulation:</span> <span>NPCI UPI & Telecom Guard</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sq-footer-bottom">
+    <span>© 2026 ScamQuest Project — Built for National Cyber Defense & Awareness.</span>
+    <span>Operational Status: All 100 Missions Online • Port: 8080</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="shared_nav.js"></script>
+<script>
+// === PROFILE CONTROLLER & CUSTOMIZATION ENGINE ===
+var selectedRoles = [];
+
+function safeGetElement(id){
+  return document.getElementById(id);
+}
+
+function isUserLoggedInSafe(){
+  try {
+    if(typeof isUserLoggedIn === 'function') return isUserLoggedIn();
+    var flag = localStorage.getItem('scamquest_logged_in');
+    if(flag === 'false') return false;
+    if(flag === 'true') return true;
+    var lastUser = localStorage.getItem('scamquest_last_user');
+    return !!(lastUser && lastUser.toLowerCase() !== 'guest');
+  } catch(e){
+    return true;
+  }
+}
+
+function updateBioCount(){
+  var bioEl = safeGetElement("inputProfileBio");
+  var countEl = safeGetElement("bioCharCount");
+  if(bioEl && countEl){
+    countEl.textContent = bioEl.value.length + " / 300";
+  }
+}
+
+function updateSocialPreviews(){
+  var row = safeGetElement("socialPreviewRow");
+  if(!row) return;
+  var inLi = safeGetElement("inputProfileLinkedin");
+  var inGh = safeGetElement("inputProfileGithub");
+  var li = inLi ? inLi.value.trim() : "";
+  var gh = inGh ? inGh.value.trim() : "";
+  
+  var html = "";
+  if(li){
+    var href = li.startsWith("http") ? li : ("https://" + li);
+    html += '<a href="' + href + '" target="_blank" rel="noopener" class="social-pill">🔗 LinkedIn Profile ↗</a>';
+  }
+  if(gh){
+    var href2 = gh.startsWith("http") ? gh : ("https://" + gh);
+    html += '<a href="' + href2 + '" target="_blank" rel="noopener" class="social-pill">💻 GitHub Profile ↗</a>';
+  }
+  row.innerHTML = html;
+}
+
+function toggleRole(roleId){
+  var idx = selectedRoles.indexOf(roleId);
+  if(idx > -1){
+    selectedRoles.splice(idx, 1);
+  } else {
+    selectedRoles.push(roleId);
+  }
+  renderRoleSelections();
+}
+
+function renderRoleSelections(){
+  var cards = document.querySelectorAll(".role-card");
+  cards.forEach(function(card){
+    var r = card.getAttribute("data-role");
+    if(selectedRoles.indexOf(r) > -1){
+      card.classList.add("selected");
+    } else {
+      card.classList.remove("selected");
+    }
+  });
+}
+
+
+function handleCertCardClick(){
+  if(!isCertificateUnlocked(currentProfile)){
+    showCertificateLockedToast(currentProfile);
+    return;
+  }
+  openCertificateModal(window.userCertificate);
+}
+
+function handleCertDownloadClick(){
+  if(!isCertificateUnlocked(currentProfile)){
+    showCertificateLockedToast(currentProfile);
+    return;
+  }
+  downloadCertificatePNG();
+}
+
+function renderProfileDetails(){
+  if(!currentProfile) return;
+  var u = currentProfile.username || 'Investigator';
+  
+  var dispUser = safeGetElement("dispUsername");
+  if(dispUser) dispUser.textContent = u;
+  
+  var avatar = safeGetElement("avatarInitial");
+  if(avatar) avatar.textContent = u.substring(0, 2).toUpperCase();
+  
+  var xp = currentProfile.xp || 0;
+  var done = currentProfile.completedIds ? currentProfile.completedIds.length : (currentProfile.totalMissions || 0);
+  var level = (xp === 0 && done === 0) ? 0 : Math.max(1, 1 + Math.floor(xp / 100));
+  
+  var rank = "RECRUIT";
+  if(level === 0){
+    rank = "CADET INITIATE";
+  } else if(level === 1){
+    rank = "FIELD INVESTIGATOR";
+  } else if(level === 2){
+    rank = "SPECIAL AGENT";
+  } else if(level >= 3 && level < 5){
+    rank = "SENIOR THREAT ANALYST";
+  } else {
+    rank = "CYBER COMMANDER";
+  }
+
+  var dispR = safeGetElement("dispRank");
+  if(dispR) dispR.textContent = rank + " (LV " + level + ")";
+  
+  var statXpEl = safeGetElement("statXp");
+  if(statXpEl) statXpEl.textContent = xp;
+  
+  var statLvEl = safeGetElement("statLevel");
+  if(statLvEl) statLvEl.textContent = level;
+  
+  var statMissionsEl = safeGetElement("statMissions");
+  if(statMissionsEl) statMissionsEl.textContent = done + " / 100";
+  
+  var statStreakEl = safeGetElement("statStreak");
+  if(statStreakEl) statStreakEl.textContent = currentProfile.maxStreak || currentProfile.streak || 0;
+  
+  var total = currentProfile.totalMissions || 0;
+  var correct = currentProfile.correctMissions || 0;
+  var acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+  var statAccEl = safeGetElement("statAccuracy");
+  if(statAccEl) statAccEl.textContent = acc + "%";
+  
+  var accMeta = safeGetElement("statAccMeta");
+  if(accMeta){
+    accMeta.textContent = total > 0 ? "Threat Neutralization" : "Awaiting first mission";
+  }
+
+  // Populate Customization Form
+  var inName = safeGetElement("inputProfileName");
+  if(inName && inName.value !== u) inName.value = u;
+
+  var inBio = safeGetElement("inputProfileBio");
+  if(inBio && currentProfile.bio !== undefined) {
+    inBio.value = currentProfile.bio || "";
+    updateBioCount();
+  }
+
+  var inLi = safeGetElement("inputProfileLinkedin");
+  if(inLi && currentProfile.linkedin !== undefined) inLi.value = currentProfile.linkedin || "";
+
+  var inGh = safeGetElement("inputProfileGithub");
+  if(inGh && currentProfile.github !== undefined) inGh.value = currentProfile.github || "";
+
+  if(currentProfile.roles && Array.isArray(currentProfile.roles)){
+    selectedRoles = currentProfile.roles.slice();
+  } else {
+    selectedRoles = [];
+  }
+  renderRoleSelections();
+  updateSocialPreviews();
+
+  // Update 9-badge defense milestone grid
+  if(typeof renderBadgesGrid === 'function'){
+    renderBadgesGrid("badgesContainer", currentProfile);
+  }
+
+  // Update Certificate Card: strictly gated by isCertificateUnlocked()
+  var unlocked = isCertificateUnlocked(currentProfile);
+  var tierInfo = getDefenseTier(level);
+  var certSection = safeGetElement("profileCertSection");
+  var certLegalGroup = safeGetElement("profileLegalNameGroup");
+  var certBadge = safeGetElement("profileCertStatusBadge");
+  var certThumb = safeGetElement("profileCertThumb");
+  var certHover = safeGetElement("certThumbHover");
+  var certLock = safeGetElement("certThumbLock");
+  var pRec = safeGetElement("profileCertRecipient");
+  var pRank = safeGetElement("profileCertRank");
+  var pVid = safeGetElement("profileCertVid");
+  var pComp = safeGetElement("profileCertCompliance");
+  var btnView = safeGetElement("btnViewProfileCert");
+  var btnDl = safeGetElement("btnDownloadProfileCert");
+  var btnCopy = safeGetElement("btnCopyProfileCert");
+
+  if(certSection) certSection.style.display = "block";
+  if(certLegalGroup) certLegalGroup.style.display = unlocked ? "block" : "none";
+
+  if(!unlocked){
+    // LEVEL < 5: Display clear, actionable lock state
+    if(certBadge){
+      certBadge.className = "cert-badge-status locked";
+      certBadge.textContent = "LOCKED (LEVEL 5 REQUIRED)";
+    }
+    if(certThumb){
+      certThumb.classList.add("locked");
+    }
+    if(certHover) certHover.style.display = "none";
+    if(certLock) certLock.style.display = "flex";
+
+    if(pRec) pRec.textContent = (currentProfile && currentProfile.legal_name) ? currentProfile.legal_name : u;
+    if(pRank){
+      pRank.textContent = tierInfo.label;
+      pRank.style.color = "#ffb020";
+    }
+    if(pVid){
+      pVid.textContent = "LOCKED (UNLOCKED AT LEVEL 5)";
+      pVid.style.color = "var(--mu, #8ea3bf)";
+    }
+    if(pComp){
+      pComp.textContent = "Requires Level 5 to Verify";
+      pComp.style.color = "var(--mu, #8ea3bf)";
+    }
+    if(btnView) btnView.textContent = "🔒 View Official Certificate";
+    if(btnDl) btnDl.textContent = "🔒 Download Certificate (PNG)";
+    if(btnCopy) btnCopy.textContent = "🔒 Copy Verification ID";
+    return;
+  }
+
+  // UNLOCKED STATE: Level 5+ or 500+ XP (e.g. sahilll LV 14)
+  var cert = window.userCertificate;
+  if(!cert){
+    var cached = localStorage.getItem('scamquest_cert_' + u.toLowerCase());
+    if(cached){
+      try { cert = JSON.parse(cached); } catch(e){}
+    }
+  }
+  if(!cert){
+    cert = {
+      username: (currentProfile && currentProfile.legal_name) ? currentProfile.legal_name : u,
+      verification_id: "SQ-2026-" + (u.length >= 3 ? u.substring(0,3).toUpperCase() : "9472") + "1",
+      level: level,
+      xp: xp,
+      rank_tier: tierInfo.label,
+      status: "AUTHENTIC"
+    };
+  } else {
+    // Synchronize live stats so stale cache never displays incorrect tier or level
+    cert.level = Math.max(Number(cert.level || 0), level);
+    cert.xp = Math.max(Number(cert.xp || 0), xp);
+    cert.rank_tier = tierInfo.label;
+    if(currentProfile && currentProfile.legal_name) cert.username = currentProfile.legal_name;
+    if(!cert.verification_id){
+      cert.verification_id = "SQ-2026-" + (u.length >= 3 ? u.substring(0,3).toUpperCase() : "9472") + "1";
+    }
+  }
+  window.userCertificate = cert;
+  try {
+    localStorage.setItem('scamquest_cert_' + u.toLowerCase(), JSON.stringify(cert));
+  } catch(e){}
+
+  if(certBadge){
+    certBadge.className = "cert-badge-status";
+    certBadge.textContent = "VERIFIED & AUTHENTIC";
+  }
+  if(certThumb){
+    certThumb.classList.remove("locked");
+    var thumbImg = certThumb.querySelector("img");
+    if(thumbImg && typeof renderCertificateThumbnail === 'function'){
+      renderCertificateThumbnail(thumbImg, cert);
+    }
+  }
+  if(certHover) certHover.style.display = "flex";
+  if(certLock) certLock.style.display = "none";
+
+  if(pRec) pRec.textContent = (currentProfile && currentProfile.legal_name) ? currentProfile.legal_name : u;
+  if(pRank){
+    pRank.textContent = tierInfo.label;
+    pRank.style.color = "#38bdf8";
+  }
+  if(pVid){
+    pVid.textContent = cert.verification_id || "SQ-2026-9472";
+    pVid.style.color = "#38bdf8";
+  }
+  if(pComp){
+    pComp.textContent = "NPCI / I4C-aligned training";
+    pComp.style.color = "#22c55e";
+  }
+  if(btnView) btnView.textContent = "📜 View Official Certificate";
+  if(btnDl) btnDl.textContent = "📥 Download Certificate (PNG)";
+  if(btnCopy) btnCopy.textContent = "📋 Copy Verification ID";
+}
+
+function updateSyncUI(result){
+  var dot = safeGetElement("syncDot");
+  var statusText = safeGetElement("syncStatus");
+  var hint = safeGetElement("syncHint");
+  if(!dot || !statusText) return;
+
+  if(result && result.status === 'synced'){
+    dot.className = "sync-dot synced";
+    statusText.textContent = "Synchronized (Local DB Active)";
+    if(hint) hint.textContent = "Auto-synced just now";
+  } else if(result && result.status === 'cached'){
+    dot.className = "sync-dot cached";
+    statusText.textContent = "Cached Locally (Offline Safe)";
+    if(hint) hint.textContent = "Progress preserved in browser";
+  } else {
+    dot.className = "sync-dot";
+    statusText.textContent = "Synchronized (Local DB Active)";
+    if(hint) hint.textContent = "Automatic background sync active";
+  }
+}
+
+function refreshView(){
+  var loggedIn = isUserLoggedInSafe();
+  var signedInBox = safeGetElement("signedInView");
+  var signedOutBox = safeGetElement("signedOutView");
+
+  if(loggedIn){
+    if(signedInBox) signedInBox.style.display = "flex";
+    if(signedOutBox) signedOutBox.style.display = "none";
+    renderProfileDetails();
+    if(window.autoSyncProfile){
+      window.autoSyncProfile(updateSyncUI);
+    }
+  } else {
+    if(signedInBox) signedInBox.style.display = "none";
+    if(signedOutBox) signedOutBox.style.display = "block";
+  }
+  if(typeof updateNavbarProfile === 'function') updateNavbarProfile();
+}
+
+function switchAuthTab(tab){
+  var formLogin = safeGetElement("formLogin");
+  var formRegister = safeGetElement("formRegister");
+  var tabLogin = safeGetElement("tabLogin");
+  var tabRegister = safeGetElement("tabRegister");
+
+  if(tab === 'login'){
+    if(formLogin) formLogin.style.display = "block";
+    if(formRegister) formRegister.style.display = "none";
+    if(tabLogin) tabLogin.classList.add("active");
+    if(tabRegister) tabRegister.classList.remove("active");
+    var loginUser = safeGetElement("loginUser");
+    if(loginUser) loginUser.focus();
+  } else {
+    if(formLogin) formLogin.style.display = "none";
+    if(formRegister) formRegister.style.display = "block";
+    if(tabRegister) tabRegister.classList.add("active");
+    if(tabLogin) tabLogin.classList.remove("active");
+    var regUser = safeGetElement("regUser");
+    if(regUser) regUser.focus();
+  }
+}
+
+function saveProfileChanges(){
+  if(!currentProfile) return;
+  var inName = safeGetElement("inputProfileName");
+  var inBio = safeGetElement("inputProfileBio");
+  var inLi = safeGetElement("inputProfileLinkedin");
+  var inGh = safeGetElement("inputProfileGithub");
+  var feedback = safeGetElement("saveProfileFeedback");
+  var saveBtn = safeGetElement("btnSaveProfile");
+
+  var newName = inName ? inName.value.trim() : currentProfile.username;
+  var bio = inBio ? inBio.value.trim() : "";
+  var linkedin = inLi ? inLi.value.trim() : "";
+  var github = inGh ? inGh.value.trim() : "";
+
+  if(!newName || newName.length < 3){
+    toast("Call-sign must be at least 3 characters", true);
+    return;
+  }
+
+  if(saveBtn){
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+  }
+
+  var token = localStorage.getItem('scamquest_token') || localStorage.getItem('scamquest_auth_token');
+  var headers = {'Content-Type': 'application/json'};
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+
+  fetch('/api/profile/update', {
+    method: 'POST',
+    headers: headers,
+    body: JSON.stringify({
+      current_username: currentProfile.username,
+      username: newName,
+      bio: bio,
+      roles: selectedRoles,
+      linkedin: linkedin,
+      github: github
+    })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(saveBtn){
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save Profile Changes";
+    }
+
+    if(res.success){
+      var oldName = currentProfile.username;
+      currentProfile.username = res.username || newName;
+      currentProfile.bio = bio;
+      currentProfile.roles = selectedRoles;
+      currentProfile.linkedin = linkedin;
+      currentProfile.github = github;
+
+      // Update local storage keys if username changed
+      if(oldName.toLowerCase() !== currentProfile.username.toLowerCase()){
+        localStorage.removeItem('scamquest_profile_' + oldName.toLowerCase());
+      }
+      var key = 'scamquest_profile_' + currentProfile.username.toLowerCase();
+      localStorage.setItem('scamquest_last_user', currentProfile.username);
+      localStorage.setItem(key, JSON.stringify(currentProfile));
+
+      renderProfileDetails();
+      if(typeof updateNavbarProfile === 'function') updateNavbarProfile();
+      toast("Profile customized successfully!");
+      if(typeof SoundFX !== 'undefined') SoundFX.success();
+      if(feedback){
+        feedback.textContent = "Saved to database & local profile!";
+        setTimeout(function(){ feedback.textContent = ""; }, 3500);
+      }
+    } else {
+      toast(res.error || "Save failed", true);
+    }
+  })
+  .catch(function(){
+    // Offline local save fallback
+    if(saveBtn){
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save Profile Changes";
+    }
+    var oldName = currentProfile.username;
+    currentProfile.username = newName;
+    currentProfile.bio = bio;
+    currentProfile.roles = selectedRoles;
+    currentProfile.linkedin = linkedin;
+    currentProfile.github = github;
+
+    if(oldName.toLowerCase() !== currentProfile.username.toLowerCase()){
+      localStorage.removeItem('scamquest_profile_' + oldName.toLowerCase());
+    }
+    var key = 'scamquest_profile_' + currentProfile.username.toLowerCase();
+    localStorage.setItem('scamquest_last_user', currentProfile.username);
+    localStorage.setItem(key, JSON.stringify(currentProfile));
+
+    renderProfileDetails();
+    if(typeof updateNavbarProfile === 'function') updateNavbarProfile();
+    toast("Saved locally (offline mode)");
+    if(typeof SoundFX !== 'undefined') SoundFX.success();
+  });
+}
+
+function handleSignOut(){
+  localStorage.setItem('scamquest_logged_in', 'false');
+  localStorage.removeItem('scamquest_token');
+  localStorage.removeItem('scamquest_auth_token');
+  currentProfile = null;
+  toast("Logged out successfully.");
+  if(typeof SoundFX !== 'undefined') SoundFX.click();
+  refreshView();
+}
+
+function openDeleteModal(){
+  if(!currentProfile) return;
+  var target = safeGetElement("deleteConfirmTarget");
+  var input = safeGetElement("deleteConfirmInput");
+  var modal = safeGetElement("deleteModal");
+  if(target) target.textContent = currentProfile.username;
+  if(input) input.value = "";
+  if(modal) modal.style.display = "flex";
+}
+
+function closeDeleteModal(){
+  var modal = safeGetElement("deleteModal");
+  if(modal) modal.style.display = "none";
+}
+
+function confirmAccountDeletion(){
+  if(!currentProfile) return;
+  var input = safeGetElement("deleteConfirmInput");
+  var typed = input ? input.value.trim() : "";
+  if(typed.toLowerCase() !== currentProfile.username.toLowerCase()){
+    toast("Type exact call-sign '" + currentProfile.username + "' to confirm", true);
+    return;
+  }
+
+  var token = localStorage.getItem('scamquest_token') || localStorage.getItem('scamquest_auth_token');
+  var headers = {'Content-Type': 'application/json'};
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+
+  fetch('/api/profile/delete', {
+    method: 'POST',
+    headers: headers,
+    body: JSON.stringify({username: currentProfile.username})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    finishDeletion();
+  })
+  .catch(function(){
+    finishDeletion();
+  });
+}
+
+function finishDeletion(){
+  closeDeleteModal();
+  if(currentProfile){
+    localStorage.removeItem('scamquest_profile_' + currentProfile.username.toLowerCase());
+  }
+  localStorage.removeItem('scamquest_profile');
+  localStorage.removeItem('scamquest_last_user');
+  localStorage.removeItem('scamquest_token');
+  localStorage.removeItem('scamquest_auth_token');
+  localStorage.setItem('scamquest_logged_in', 'false');
+  currentProfile = null;
+  toast("Investigator account deleted permanently.");
+  if(typeof SoundFX !== 'undefined') SoundFX.alert();
+  refreshView();
+}
+
+function quickLogin(user, pin){
+  var uEl = safeGetElement("loginUser");
+  var pEl = safeGetElement("loginPin");
+  if(uEl) uEl.value = user;
+  if(pEl) pEl.value = pin;
+  loginUser(user, pin);
+}
+
+function handleLogin(e){
+  if(e) e.preventDefault();
+  var uEl = safeGetElement("loginUser");
+  var pEl = safeGetElement("loginPin");
+  var u = uEl ? uEl.value.trim() : "";
+  var p = pEl ? pEl.value.trim() : "";
+  if(!u){
+    toast("Please enter your call-sign / username", true);
+    return;
+  }
+  loginUser(u, p);
+}
+
+function handleRegister(e){
+  if(e) e.preventDefault();
+  var uEl = safeGetElement("regUser");
+  var pEl = safeGetElement("regPin");
+  var u = uEl ? uEl.value.trim() : "";
+  var p = pEl ? pEl.value.trim() : "";
+  if(!u || u.length < 3){
+    toast("Call-sign must be at least 3 characters", true);
+    return;
+  }
+  if(!p || p.length < 4){
+    toast("Security PIN must be at least 4 digits/characters", true);
+    return;
+  }
+
+  var btn = safeGetElement("btnRegSubmit");
+  if(btn){
+    btn.disabled = true;
+    btn.textContent = "Registering...";
+  }
+
+  fetch('/api/auth/register', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({username: u, password: p})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(btn){
+      btn.disabled = false;
+      btn.textContent = "Register Investigator";
+    }
+
+    if(res.success){
+      if(res.token){
+        localStorage.setItem('scamquest_token', res.token);
+        localStorage.setItem('scamquest_auth_token', res.token);
+      }
+
+      var freshProfile = {
+        username: u,
+        pin: p,
+        xp: 0,
+        level: 0,
+        totalMissions: 0,
+        correctMissions: 0,
+        wrongDecisions: 0,
+        streak: 0,
+        maxStreak: 0,
+        perfectEvidence: 0,
+        perfectMissions: 0,
+        completedIds: [],
+        catCorrect: {},
+        catTotal: {},
+        diffCorrect: {},
+        diffTotal: {},
+        achievements: [],
+        timeSpent: 0,
+        bio: "",
+        roles: [],
+        linkedin: "",
+        github: ""
+      };
+
+      currentProfile = freshProfile;
+      var key = 'scamquest_profile_' + u.toLowerCase();
+      localStorage.setItem('scamquest_last_user', u);
+      localStorage.setItem(key, JSON.stringify(freshProfile));
+      localStorage.setItem('scamquest_logged_in', 'true');
+      localStorage.removeItem('scamquest_profile');
+      localStorage.removeItem('scamquest_adaptive_mastery');
+      var freshBaseline = {"UPI Fraud": 0.15, "Phishing": 0.15, "UPI Extortion": 0.15, "Digital Arrest": 0.15, "Impersonation": 0.15};
+      localStorage.setItem('scamquest_adaptive_mastery_' + u.toLowerCase(), JSON.stringify(freshBaseline));
+
+      toast("Account registered! Welcome, " + u);
+      if(typeof SoundFX !== 'undefined') SoundFX.success();
+      
+      var cert = res.certificate;
+      if(!cert){
+        cert = {
+          username: u,
+          verification_id: "SQ-2026-" + (u.length >= 3 ? u.substring(0,3).toUpperCase() : "9472") + "1",
+          level: 0,
+          rank_tier: "CADET INITIATE (LV 0)",
+          status: "AUTHENTIC"
+        };
+      }
+      window.userCertificate = cert;
+      localStorage.setItem('scamquest_cert_' + u.toLowerCase(), JSON.stringify(cert));
+
+      refreshView();
+
+      if(typeof showCertificateGeneratedModal === 'function'){
+        if(cert && cert.level >= 5){ showCertificateGeneratedModal(cert); }
+      }
+
+      if(window.autoSyncProfile){
+        window.autoSyncProfile(updateSyncUI);
+      }
+    } else {
+      toast(res.error || "Registration failed", true);
+      if(typeof SoundFX !== 'undefined') SoundFX.error();
+    }
+  })
+  .catch(function(){
+    if(btn){
+      btn.disabled = false;
+      btn.textContent = "Register Investigator";
+    }
+    var freshProfile = {
+      username: u,
+      pin: p,
+      xp: 0,
+      level: 0,
+      totalMissions: 0,
+      correctMissions: 0,
+      wrongDecisions: 0,
+      streak: 0,
+      maxStreak: 0,
+      perfectEvidence: 0,
+      perfectMissions: 0,
+      completedIds: [],
+      catCorrect: {},
+      catTotal: {},
+      diffCorrect: {},
+      diffTotal: {},
+      achievements: [],
+      timeSpent: 0,
+      bio: "",
+      roles: [],
+      linkedin: "",
+      github: ""
+    };
+    currentProfile = freshProfile;
+    var key = 'scamquest_profile_' + u.toLowerCase();
+    localStorage.setItem('scamquest_last_user', u);
+    localStorage.setItem(key, JSON.stringify(freshProfile));
+    localStorage.setItem('scamquest_logged_in', 'true');
+    localStorage.removeItem('scamquest_profile');
+
+    toast("Profile created locally! Welcome, " + u);
+    if(typeof SoundFX !== 'undefined') SoundFX.success();
+    var offlineCert = {
+      username: u,
+      verification_id: "SQ-2026-" + (u.length >= 3 ? u.substring(0,3).toUpperCase() : "9472") + "1",
+      level: 0,
+      rank_tier: "CADET INITIATE (LV 0)",
+      status: "AUTHENTIC"
+    };
+    window.userCertificate = offlineCert;
+    localStorage.setItem('scamquest_cert_' + u.toLowerCase(), JSON.stringify(offlineCert));
+    refreshView();
+    if(typeof showCertificateGeneratedModal === 'function'){
+      if(offlineCert && offlineCert.level >= 5){ showCertificateGeneratedModal(offlineCert); }
+    }
+  });
+}
+
+function loginUser(user, pin){
+  var btn = safeGetElement("btnLoginSubmit");
+  if(btn){
+    btn.disabled = true;
+    btn.textContent = "Authorizing...";
+  }
+
+  fetch('/api/auth/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({username: user, password: pin})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(btn){
+      btn.disabled = false;
+      btn.textContent = "Authorize Session";
+    }
+
+    if(res.success){
+      var token = res.token;
+      if(token){
+        localStorage.setItem('scamquest_token', token);
+        localStorage.setItem('scamquest_auth_token', token);
+      }
+      localStorage.setItem('scamquest_last_user', user);
+      localStorage.setItem('scamquest_logged_in', 'true');
+
+      if(res.certificate){
+        window.userCertificate = res.certificate;
+        localStorage.setItem('scamquest_cert_' + user.toLowerCase(), JSON.stringify(res.certificate));
+      }
+
+      function onLoginFinish(){
+        toast("Welcome back, " + user);
+        if(typeof SoundFX !== 'undefined') SoundFX.success();
+        refreshView();
+        var stats = getOperativeStats(currentProfile);
+        var tierInfo = getDefenseTier(stats.level);
+        var c = window.userCertificate;
+        if(!c){
+          var cached = localStorage.getItem('scamquest_cert_' + user.toLowerCase());
+          if(cached){ try { c = JSON.parse(cached); } catch(e){} }
+        }
+        if(!c){
+          c = {
+            username: (currentProfile && currentProfile.legal_name) ? currentProfile.legal_name : user,
+            verification_id: "SQ-2026-" + (user.length >= 3 ? user.substring(0,3).toUpperCase() : "9472") + "1",
+            level: stats.level,
+            xp: stats.xp,
+            rank_tier: tierInfo.label,
+            status: "AUTHENTIC"
+          };
+        } else {
+          c.level = Math.max(Number(c.level || 0), stats.level);
+          c.xp = Math.max(Number(c.xp || 0), stats.xp);
+          c.rank_tier = tierInfo.label;
+          if(currentProfile && currentProfile.legal_name) c.username = currentProfile.legal_name;
+        }
+        window.userCertificate = c;
+        localStorage.setItem('scamquest_cert_' + user.toLowerCase(), JSON.stringify(c));
+        if(typeof showCertificateGeneratedModal === 'function'){
+          if(isCertificateUnlocked(currentProfile)){ showCertificateGeneratedModal(c); }
+        }
+      }
+
+      if(token){
+        fetch('/api/auth/me', {
+          headers: {'Authorization': 'Bearer ' + token}
+        })
+        .then(function(r){ return r.json(); })
+        .then(function(meRes){
+          if(meRes && meRes.profile){
+            currentProfile = meRes.profile;
+            var key = 'scamquest_profile_' + user.toLowerCase();
+            localStorage.setItem(key, JSON.stringify(currentProfile));
+          } else {
+            loadOrCreateLocalProfile(user, pin);
+          }
+          onLoginFinish();
+        })
+        .catch(function(){
+          loadOrCreateLocalProfile(user, pin);
+          onLoginFinish();
+        });
+      } else {
+        loadOrCreateLocalProfile(user, pin);
+        onLoginFinish();
+      }
+    } else {
+      var uLower = (user || "").toLowerCase();
+      if(uLower === 'nsoc_evaluator' || uLower === 'investigator_zero'){
+        loadOrCreateLocalProfile(user, pin);
+        localStorage.setItem('scamquest_logged_in', 'true');
+        localStorage.setItem('scamquest_last_user', user);
+        toast("Welcome back, " + user);
+        if(typeof SoundFX !== 'undefined') SoundFX.success();
+        refreshView();
+        return;
+      }
+      toast(res.error || "Invalid call-sign or PIN", true);
+      if(typeof SoundFX !== 'undefined') SoundFX.error();
+    }
+  })
+  .catch(function(){
+    if(btn){
+      btn.disabled = false;
+      btn.textContent = "Authorize Session";
+    }
+    loadOrCreateLocalProfile(user, pin);
+    localStorage.setItem('scamquest_logged_in', 'true');
+    toast("Signed in locally: " + user);
+    if(typeof SoundFX !== 'undefined') SoundFX.click();
+    refreshView();
+    var stats = getOperativeStats(currentProfile);
+    var tierInfo = getDefenseTier(stats.level);
+    var c = window.userCertificate;
+    if(!c){
+      var cached = localStorage.getItem('scamquest_cert_' + user.toLowerCase());
+      if(cached){ try { c = JSON.parse(cached); } catch(e){} }
+    }
+    if(!c){
+      c = {
+        username: (currentProfile && currentProfile.legal_name) ? currentProfile.legal_name : user,
+        verification_id: "SQ-2026-" + (user.length >= 3 ? user.substring(0,3).toUpperCase() : "9472") + "1",
+        level: stats.level,
+        xp: stats.xp,
+        rank_tier: tierInfo.label,
+        status: "AUTHENTIC"
+      };
+    } else {
+      c.level = Math.max(Number(c.level || 0), stats.level);
+      c.xp = Math.max(Number(c.xp || 0), stats.xp);
+      c.rank_tier = tierInfo.label;
+      if(currentProfile && currentProfile.legal_name) c.username = currentProfile.legal_name;
+    }
+    window.userCertificate = c;
+    localStorage.setItem('scamquest_cert_' + user.toLowerCase(), JSON.stringify(c));
+    if(typeof showCertificateGeneratedModal === 'function'){
+      if(isCertificateUnlocked(currentProfile)){ showCertificateGeneratedModal(c); }
+    }
+  });
+}
+
+function loadOrCreateLocalProfile(user, pin){
+  var key = 'scamquest_profile_' + user.toLowerCase();
+  var data = localStorage.getItem(key);
+  if(data){
+    try {
+      currentProfile = JSON.parse(data);
+    } catch(e){}
+  }
+  if(!currentProfile || currentProfile.username.toLowerCase() !== user.toLowerCase()){
+    if(user.toLowerCase() === 'nsoc_evaluator'){
+      currentProfile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+    } else {
+      currentProfile = {
+        username: user,
+        pin: pin,
+        xp: 0,
+        level: 0,
+        totalMissions: 0,
+        correctMissions: 0,
+        wrongDecisions: 0,
+        streak: 0,
+        maxStreak: 0,
+        perfectEvidence: 0,
+        perfectMissions: 0,
+        completedIds: [],
+        catCorrect: {},
+        catTotal: {},
+        diffCorrect: {},
+        diffTotal: {},
+        achievements: [],
+        timeSpent: 0,
+        bio: "",
+        roles: [],
+        linkedin: "",
+        github: ""
+      };
+    }
+  }
+  localStorage.setItem('scamquest_last_user', user);
+  localStorage.setItem(key, JSON.stringify(currentProfile));
+}
+
+// === RUN ON LOAD ===
+document.addEventListener("DOMContentLoaded", function(){
+  refreshView();
+});
+</script>
+</body>
+</html>

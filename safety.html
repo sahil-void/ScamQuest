@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('scamquest_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    if(t === 'light'){
+      var r = document.documentElement.style;
+      var p = ["#e11d48", "#d97706", "#f8fafc", "#ffffff", "#e2e8f0"];
+      ["g","r","bg","pn","ln"].forEach(function(n,j){ r.setProperty("--" + n, p[j]); });
+    }
+  } catch(e){}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamQuest – 4 Golden Rules & Helpline 1930 Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cyber_theme.css">
+<style>
+.safety-header { padding: 30px 0 20px; }
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 24px 0 50px;
+}
+@media(min-width: 768px) {
+  .rules-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.rule-card {
+  background: var(--pn);
+  border: 1px solid var(--ln);
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+.rule-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 44px; height: 3px;
+  background: var(--g);
+  box-shadow: 0 0 10px var(--g);
+}
+.rule-num {
+  font: 700 13px "Chakra Petch";
+  color: var(--g);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.rule-title {
+  font: 700 18px "Chakra Petch";
+  color: #fff;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+.rule-body {
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.rule-box {
+  background: rgba(255, 59, 92, 0.06);
+  border: 1px solid rgba(255, 59, 92, 0.25);
+  padding: 12px;
+  font-size: 12px;
+  color: #fca5a5;
+  line-height: 1.4;
+}
+.emergency-banner {
+  background: linear-gradient(135deg, #14080c, #2e1219);
+  border: 2px solid var(--g);
+  box-shadow: 0 0 30px var(--gl);
+  padding: 28px;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media(min-width: 768px) {
+  .emergency-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--g);
+  color: #04060a;
+  font: 700 16px "Chakra Petch";
+  text-decoration: none;
+  transform: skewX(-8deg);
+  transition: .2s;
+  box-shadow: 0 0 20px var(--gl);
+}
+.call-btn:hover {
+  box-shadow: 0 0 35px var(--g);
+  transform: skewX(-8deg) scale(1.03);
+}
+.golden-hour-steps {
+  background: var(--pn);
+  border: 1px solid var(--ln);
+  padding: 24px;
+  margin-bottom: 50px;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+@media(min-width: 680px) {
+  .steps-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.step-item {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--ln);
+  padding: 16px;
+}
+.step-item b {
+  display: block;
+  font: 700 14px "Chakra Petch";
+  color: var(--g);
+  margin-bottom: 6px;
+}
+.step-item p {
+  font-size: 12px;
+  color: var(--mu);
+  margin: 0;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+<div class="floor"></div>
+
+<!-- Top Sticky Navbar -->
+<div class="top" id="topNav">
+  <div class="logo"><a href="/" style="color:inherit;text-decoration:none">Scam<b>Quest</b></a></div>
+  <div class="nav-links" id="navLinks">
+    <a href="/" class="nav-item" id="nav-home">Home</a>
+    <a href="/missions" class="nav-item" id="nav-missions">Missions</a>
+    <a href="/library" class="nav-item" id="nav-library">Scam Library</a>
+    <a href="/progress" class="nav-item" id="nav-progress">Progress</a>
+    <a href="/safety" class="nav-item" id="nav-safety">Safety Guide</a>
+  </div>
+  <div class="nav-right">
+    <div class="xpm"><span class="lv" id="lv">LV 1</span><div class="bar"><i id="xb"></i></div><span id="xt">0 XP</span></div>
+    <a href="/profile" class="nav-account-btn" id="nav-profile" title="Investigator Profile"><span class="acc-indicator"></span><span id="profileBtn">NSOC_Evaluator</span></a>
+    <button class="mb nav-settings-btn" id="btnSettingsToggle" aria-label="System Settings" title="System Settings"><span id="soundNavIcon">🔊</span> <span class="gear-icon">⚙️</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 3-Step Micro-Guide Banner (Obvious Next Steps) -->
+  <div class="sq-micro-guide" id="sqMicroGuide">
+    <div class="sq-guide-step">
+      <span class="sq-step-num">1</span>
+      <div class="sq-step-body">
+        <b>Spot Red Flag</b>
+        <span>Scan phone screen alerts & indicators</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">2</span>
+      <div class="sq-step-body">
+        <b>Inspect Evidence</b>
+        <span>Tap suspicious VPAs, links & files</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">3</span>
+      <div class="sq-step-body">
+        <b>Pick Safe Move</b>
+        <span>Decline, block, or report 1930</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="safety-header">
+    <h1 style="font-size: 28px; margin-bottom: 6px;">4 Golden Rules of Digital Defense</h1>
+    <p style="color: var(--mu); margin: 0;">National Cyber Security Advisory based on Indian Cybercrime Coordination Centre (I4C) guidelines.</p>
+  </div>
+
+  <!-- Emergency 1930 Banner -->
+  <div class="emergency-banner">
+    <div>
+      <span style="font: 700 12px 'Chakra Petch'; color: var(--g); letter-spacing: 1px;">NATIONAL CYBER CRIME HELPLINE</span>
+      <h2 style="font-size: 24px; margin: 4px 0 8px; color: #fff;">Dial 1930 for Financial Cyber Fraud</h2>
+      <p style="font-size: 13px; color: #cbd5e1; margin: 0; max-width: 580px;">
+        If you have transferred funds to a fraudster or entered your UPI PIN on a deceptive link, report it within the <b>Golden Hour (2 Hours)</b> to activate automated inter-bank account freezing under CFCFRMS.
+      </p>
+    </div>
+    <div>
+      <a href="tel:1930" class="call-btn">CALL HELPLINE: 1930</a>
+    </div>
+  </div>
+
+  <!-- 4 Golden Rules Grid -->
+  <div class="rules-grid">
+    <!-- Rule 1: UPI PIN -->
+    <div class="rule-card">
+      <div class="rule-num">RULE 01 • FINANCIAL REVERSIBILITY</div>
+      <h3 class="rule-title">UPI PIN is ONLY for paying, NEVER for receiving money</h3>
+      <div class="rule-body">
+        UPI technology requires a PIN <i>only</i> when money is leaving your account. When someone transfers money to you, no PIN, QR code scan, or authorization click is required.
+      </div>
+      <div class="rule-box">
+        <b>Red Flag:</b> Any buyer, lottery agent, or refund representative who asks you to "scan a QR code" or "enter your 4/6-digit PIN" to receive money is defrauding you.
+      </div>
+    </div>
+
+    <!-- Rule 2: Digital Arrest Fake -->
+    <div class="rule-card">
+      <div class="rule-num">RULE 02 • LAW ENFORCEMENT PROTOCOL</div>
+      <h3 class="rule-title">Police & CBI NEVER conduct video "Digital Arrests"</h3>
+      <div class="rule-body">
+        The concept of "Digital Arrest" does not exist under Indian criminal law. No police officer, CBI investigator, or customs agent will interrogate you on Skype/WhatsApp or demand bail online.
+      </div>
+      <div class="rule-box">
+        <b>Statutory Protection:</b> Section 478 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) 2023 prohibits law enforcement from collecting bail, fines, or verification deposits online.
+      </div>
+    </div>
+
+    <!-- Rule 3: Bank KYC Links -->
+    <div class="rule-card">
+      <div class="rule-num">RULE 03 • IDENTITY VERIFICATION</div>
+      <h3 class="rule-title">Banks NEVER send SMS/WhatsApp links for KYC updates</h3>
+      <div class="rule-body">
+        Reserve Bank of India (RBI) regulations prohibit commercial banks from sending SMS or WhatsApp messages containing external clickable links to update PAN, Aadhaar, or unblock debit cards.
+      </div>
+      <div class="rule-box">
+        <b>Safe Action:</b> If you receive a notice threatening account deactivation within 2 hours, ignore the link and visit your bank's authenticated mobile app or nearest branch.
+      </div>
+    </div>
+
+    <!-- Rule 4: Malicious APK Sideloading -->
+    <div class="rule-card">
+      <div class="rule-num">RULE 04 • MOBILE DEVICE INTEGRITY</div>
+      <h3 class="rule-title">NEVER install APK files from WhatsApp or SMS</h3>
+      <div class="rule-body">
+        Installing Android application packages (.apk) outside the official Google Play Store bypasses Google Play Protect. Fraudsters disguise Trojans as utility bill or courier tracking apps.
+      </div>
+      <div class="rule-box">
+        <b>Malware Danger:</b> Sideloaded APKs abuse Accessibility Services to capture keystrokes, read private SMS OTPs, and perform unauthorized financial transactions in the background.
+      </div>
+    </div>
+  </div>
+
+  <!-- Golden Hour Incident Response Protocol -->
+  <div class="golden-hour-steps">
+    <h3 style="font-size: 20px; margin: 0 0 6px;">The Financial Fraud Golden Hour Protocol</h3>
+    <p style="color: var(--mu); margin: 0; font-size: 13px;">Immediate tactical steps to take if you or a family member suspects financial compromise.</p>
+
+    <div class="steps-grid">
+      <div class="step-item">
+        <b>1. Disconnect Call</b>
+        <p>Immediately hang up the phone or video call. Fraudsters use psychological fear and intimidation to prevent you from thinking clearly.</p>
+      </div>
+      <div class="step-item">
+        <b>2. Dial 1930</b>
+        <p>Call the National Cyber Crime Helpline at 1930. Provide the transaction reference number (UTR), amount, and beneficiary UPI ID.</p>
+      </div>
+      <div class="step-item">
+        <b>3. Freeze Bank Account</b>
+        <p>Call your bank's toll-free emergency number to block your debit/credit card and temporarily disable NetBanking and UPI transactions.</p>
+      </div>
+      <div class="step-item">
+        <b>4. File on Portal</b>
+        <p>Log on to <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="color:var(--g)">cybercrime.gov.in</a> and file a formal cyber fraud complaint with evidence screenshots.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shared Footer -->
+<footer class="sq-footer" id="mainFooter">
+  <div class="sq-footer-grid">
+    <div class="sq-footer-col">
+      <h4>ScamQuest Cyber Defense</h4>
+      <p>
+        Interactive National Cyber-Fraud Awareness & Simulation Platform. Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
+      </p>
+      <div class="sq-footer-badge">
+        <span>🛡 Aligned with I4C / 1930 Guidance • Offline Resilient</span>
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Navigation</h4>
+      <ul class="sq-footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/missions">Flagship Pilot Missions</a></li>
+        <li><a href="/library#library-scenarios">135 Scenarios Catalog</a></li>
+        <li><a href="/library">Scam Typology Library</a></li>
+        <li><a href="/progress">Cognitive Analytics Radar</a></li>
+        <li><a href="/safety">4 Golden Rules Guide</a></li>
+        <li><a href="/profile">Investigator Profile</a></li>
+        <li><a href="javascript:void(0)" onclick="openVerifyCertModal()">Verify Certificate</a></li>
+      </ul>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Official Safety Resources</h4>
+      <ul class="sq-footer-links">
+        <li><a href="tel:1930">National Cyber Crime Helpline: <b>1930</b></a></li>
+        <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in (Reporting Portal)</a></li>
+        <li><a href="/safety">Golden Hour Fraud Protocol</a></li>
+      </ul>
+      <div class="sq-helpline-box">
+        <b>Emergency Advisory:</b> Never enter your UPI PIN to receive funds. Law enforcement and banks never issue digital arrests via video calls.
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>System & Integrity</h4>
+      <ul class="sq-system-specs">
+        <li><span>Engine:</span> <span>Deterministic CBKT</span></li>
+        <li><span>Dataset:</span> <span>Adaption AI (135 Scenarios)</span></li>
+        <li><span>Storage:</span> <span>Local SQLite / Offline DB</span></li>
+        <li><span>Privacy:</span> <span>Zero Remote Harvesting</span></li>
+        <li><span>Simulation:</span> <span>NPCI UPI & Telecom Guard</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sq-footer-bottom">
+    <span>© 2026 ScamQuest Project — Built for National Cyber Defense & Awareness.</span>
+    <span>Operational Status: All 100 Missions Online • Port: 8080</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="shared_nav.js"></script>
+</body>
+</html>

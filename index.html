@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('scamquest_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    if(t === 'light'){
+      var r = document.documentElement.style;
+      var p = ["#e11d48", "#d97706", "#f8fafc", "#ffffff", "#e2e8f0"];
+      ["g","r","bg","pn","ln"].forEach(function(n,j){ r.setProperty("--" + n, p[j]); });
+    }
+  } catch(e){}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamQuest – Investigate Cyber Fraud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cyber_theme.css">
+<style>
+.flagship-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media(min-width: 680px) {
+  .flagship-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media(min-width: 1020px) {
+  .flagship-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.flagship-card {
+  background: var(--pn);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.flagship-card:hover {
+  border-color: var(--g);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 59, 92, 0.25);
+}
+.flagship-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 36px; height: 3px;
+  background: var(--g);
+  box-shadow: 0 0 10px var(--g);
+}
+.flagship-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.flagship-tag {
+  font: 700 11px var(--font-display, "Chakra Petch");
+  color: var(--g);
+  letter-spacing: 0.5px;
+}
+.flagship-diff {
+  font: 600 10px var(--font-display, "Chakra Petch");
+  padding: 2px 8px;
+  border: 1px solid var(--r);
+  color: var(--r);
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.flagship-title {
+  font: 700 16px var(--font-display, "Chakra Petch");
+  color: #fff;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+.flagship-desc {
+  font-size: 13px;
+  color: #a09096;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.flagship-btn {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--g, #ff3b5c) !important;
+  border: 1px solid var(--g, #ff3b5c);
+  color: #ffffff !important;
+  font: 700 13px var(--font-display, "Chakra Petch");
+  cursor: pointer;
+  text-align: center;
+  border-radius: 4px;
+  transition: all .2s;
+  text-decoration: none;
+  display: block;
+  box-sizing: border-box;
+  margin-top: auto;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+.flagship-btn:hover {
+  background: var(--g);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 59, 92, 0.5);
+}
+.hero-btn-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.hero-btn-outline {
+  padding: 12px 20px;
+  border: 1px solid var(--ln);
+  background: rgba(20, 8, 12, 0.6);
+  color: #e2d9dc;
+  font: 700 13px var(--font-display, "Chakra Petch");
+  text-decoration: none;
+  border-radius: 4px;
+  transition: .2s;
+  display: inline-block;
+}
+.hero-btn-outline:hover {
+  border-color: var(--g);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 59, 92, 0.3);
+}
+</style>
+</head>
+<body>
+<div class="floor"></div><div class="spb" id="spb"></div>
+
+<!-- Top Sticky Navbar -->
+<div class="top" id="topNav">
+  <div class="logo"><a href="/" style="color:inherit;text-decoration:none">Scam<b>Quest</b></a></div>
+  <div class="nav-links" id="navLinks">
+    <a href="/" class="nav-item active" id="nav-home">Home</a>
+    <a href="/missions" class="nav-item" id="nav-missions">Missions</a>
+    <a href="/library" class="nav-item" id="nav-library">Scam Library</a>
+    <a href="/progress" class="nav-item" id="nav-progress">Progress</a>
+    <a href="/safety" class="nav-item" id="nav-safety">Safety Guide</a>
+  </div>
+  <div class="nav-right">
+    <div class="xpm"><span class="lv" id="lv">LV 1</span><div class="bar"><i id="xb"></i></div><span id="xt">0 XP</span></div>
+    <a href="/profile" class="nav-account-btn" id="nav-profile" title="Investigator Profile"><span class="acc-indicator"></span><span id="profileBtn">NSOC_Evaluator</span></a>
+    <button class="mb nav-settings-btn" id="btnSettingsToggle" aria-label="System Settings" title="System Settings"><span id="soundNavIcon">🔊</span> <span class="gear-icon">⚙️</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- Hero Section with Interactive Pointer Tracking -->
+  <section class="hero sq-reveal active" id="home-section">
+    <div>
+      <h1>Spot the scam before it <em>spots you</em></h1>
+      <p>100 authentic cyber-fraud scenarios from India. Investigate evidence, make the call, and level up your defensive instincts with adaptive CBKT learning.</p>
+      
+      <div class="hero-btn-group">
+        <a class="cta" href="/missions" id="startBtn">Start Mission</a>
+        <a class="hero-btn-outline" href="/library#library-scenarios">Browse 135 Scenarios</a>
+        <a class="hero-btn-outline" href="/library">Threat Library</a>
+      </div>
+    </div>
+    
+    <div class="stage" id="stage" aria-hidden="true">
+      <canvas id="gl"></canvas>
+      <div class="fb" id="fb">
+        <div class="ring"></div><div class="ring b"></div>
+        <div class="mc"></div><div class="mc"></div><div class="mc"></div>
+        <div class="cube"><div>PHISH</div><div>UPI</div><div>KYC</div><div>QR</div><div>SCAM</div><div>JOB</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Micro-Guide Banner (Obvious Next Steps) -->
+  <div class="sq-micro-guide sq-reveal" id="sqMicroGuide">
+    <div class="sq-guide-step">
+      <span class="sq-step-num">1</span>
+      <div class="sq-step-body">
+        <b>Spot Red Flag</b>
+        <span>Analyze simulated phone screen</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">2</span>
+      <div class="sq-step-body">
+        <b>Inspect Evidence</b>
+        <span>Tap suspicious elements & URLs</span>
+      </div>
+    </div>
+    <div class="sq-guide-divider">→</div>
+    <div class="sq-guide-step">
+      <span class="sq-step-num">3</span>
+      <div class="sq-step-body">
+        <b>Pick Safe Move</b>
+        <span>Decline, block, or report 1930</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee Ticker -->
+  <div class="mq" aria-hidden="true">
+    <div class="mqt" id="mqt">
+      <span>Phishing</span><span>UPI fraud</span><span>Digital arrest</span><span>Fake KYC</span><span>QR trap</span><span>Job scam</span><span>Deepfake</span><span>Fake support</span>
+    </div>
+  </div>
+
+  <!-- Stats Counter Chips -->
+  <div class="cn sq-reveal">
+    <div class="st"><small>Scenarios</small><b id="cnt-scenarios">100</b></div>
+    <div class="st"><small>Interactive Pilots</small><b id="cnt-pilots">5</b></div>
+    <div class="st"><small>Scam Typologies</small><b id="cnt-categories">10</b></div>
+    <div class="st"><small>Achievements</small><b id="cnt-achievements">9</b></div>
+  </div>
+
+  <!-- How It Works Section -->
+  <section class="sh sq-reveal" id="how-section">
+    <h2>How It Works</h2>
+    <div class="tcs">
+      <div>
+        <div class="p tc">
+          <div class="step-num">1</div>
+          <h3>Inspect</h3>
+          <p>Read simulated WhatsApp, SMS, or UPI alerts, inspect sender VPAs and domain syntax, and unlock evidence clues.</p>
+        </div>
+      </div>
+      <div>
+        <div class="p tc">
+          <div class="step-num">2</div>
+          <h3>Decide</h3>
+          <p>Choose tactical countermeasures before time runs out. Avoid panic traps, authority coercion, and artificial urgency.</p>
+        </div>
+      </div>
+      <div>
+        <div class="p tc">
+          <div class="step-num">3</div>
+          <h3>Level Up</h3>
+          <p>Earn XP, unlock achievements, climb the leaderboard, and train your instincts with Cognitive Bayesian Knowledge Tracing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Interactive Pilots Showcase -->
+  <section class="sh sq-reveal" id="featured-pilots">
+    <h2>Flagship Interactive Pilots</h2>
+    <div class="mu">Hands-on cyber-investigation simulations with branching paths and authentic device environments.</div>
+
+    <div class="flagship-grid">
+      <!-- Pilot 34 -->
+      <div class="flagship-card">
+        <div class="flagship-top">
+          <span class="flagship-tag">PILOT #34 • UPI FRAUD</span>
+          <span class="flagship-diff">Hard</span>
+        </div>
+        <h3 class="flagship-title">OLX Buyer UPI Collect Request Trap</h3>
+        <div class="flagship-desc">Simulated PhonePe buyer sends a deceptive collect request demanding your PIN to "receive" funds.</div>
+        <ul class="sq-red-flags">
+          <li>Reverse ₹15,000 collect request demanding PIN</li>
+          <li>VPA: <span class="sq-vpa-badge">paytm-refund-desk92@ybl</span></li>
+        </ul>
+        <a href="/missions?id=34" class="flagship-btn">Investigate Pilot #34 →</a>
+      </div>
+
+      <!-- Pilot 37 -->
+      <div class="flagship-card">
+        <div class="flagship-top">
+          <span class="flagship-tag">PILOT #37 • NETBANKING</span>
+          <span class="flagship-diff">Hard</span>
+        </div>
+        <h3 class="flagship-title">OnlineSBI Phishing &amp; NetBanking Theft</h3>
+        <div class="flagship-desc">Deceptive homograph domain harvesting User IDs, passwords, and live OTPs.</div>
+        <ul class="sq-red-flags">
+          <li>Deceptive domain: <span class="sq-url-badge">onlinesbi-pan-kyc.in</span></li>
+          <li>Demands PAN, password, and live OTP</li>
+        </ul>
+        <a href="/missions?id=37" class="flagship-btn">Investigate Pilot #37 →</a>
+      </div>
+
+      <!-- Pilot 12 -->
+      <div class="flagship-card">
+        <div class="flagship-top">
+          <span class="flagship-tag">PILOT #12 • EXTORTION</span>
+          <span class="flagship-diff">Hard</span>
+        </div>
+        <h3 class="flagship-title">Fake CBI Digital Arrest Video Coercion</h3>
+        <div class="flagship-desc">Aggressive video call intimidation by an imposter officer demanding immediate RTGS bail transfer.</div>
+        <ul class="sq-red-flags">
+          <li>Forged CBI arrest warrant over video call</li>
+          <li>Coercive demand for immediate RTGS bail payment</li>
+        </ul>
+        <a href="/missions?id=12" class="flagship-btn">Investigate Pilot #12 →</a>
+      </div>
+
+      <!-- Pilot 92 -->
+      <div class="flagship-card">
+        <div class="flagship-top">
+          <span class="flagship-tag">PILOT #92 • TASK SCAM</span>
+          <span class="flagship-diff">Hard</span>
+        </div>
+        <h3 class="flagship-title">Telegram Part-Time Task Sunk-Cost Scam</h3>
+        <div class="flagship-desc">Review farming VIP group offering initial ₹150 payouts before trapping victims in escalating deposits.</div>
+        <ul class="sq-red-flags">
+          <li>VIP group with forged earnings screenshots</li>
+          <li>Demands ₹10,000 "unlock deposit" for phantom funds</li>
+        </ul>
+        <a href="/missions?id=92" class="flagship-btn">Investigate Pilot #92 →</a>
+      </div>
+
+      <!-- Pilot 42 -->
+      <div class="flagship-card">
+        <div class="flagship-top">
+          <span class="flagship-tag">PILOT #42 • MALWARE</span>
+          <span class="flagship-diff">Hard</span>
+        </div>
+        <h3 class="flagship-title">Electricity Bill Update APK Trojan Trap</h3>
+        <div class="flagship-desc">WhatsApp urgent power disconnection warning delivering a malicious Android package (.apk).</div>
+        <ul class="sq-red-flags">
+          <li>Direct APK download: <span class="sq-url-badge">Electricity_Bill_Update.apk</span></li>
+          <li>Demands Android Accessibility &amp; SMS rights</li>
+        </ul>
+        <a href="/missions?id=42" class="flagship-btn">Investigate Pilot #42 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Threat Categories Preview -->
+  <section class="sh sq-reveal" id="core-categories">
+    <h2>Scams You Will Investigate</h2>
+    <div class="mu">One defensive habit protects you from each of these major cyber threats.</div>
+    
+    <div class="tcs">
+      <div><div class="p tc"><div class="cat-pill">INTEL</div><h3>Phishing</h3><p>Verify sender address and domain syntax before clicking.</p></div></div>
+      <div><div class="p tc"><div class="cat-pill">FIN</div><h3>UPI Fraud</h3><p>You never enter a PIN to receive money.</p></div></div>
+      <div><div class="p tc"><div class="cat-pill">LEO</div><h3>Digital Arrest</h3><p>No agency arrests citizens via video call. Hang up.</p></div></div>
+      <div><div class="p tc"><div class="cat-pill">SEC</div><h3>Fake KYC</h3><p>Banks never update KYC through unsolicited links.</p></div></div>
+      <div><div class="p tc"><div class="cat-pill">HR</div><h3>Job Scam</h3><p>A legitimate employer never demands deposit fees.</p></div></div>
+    </div>
+    
+    <div style="text-align:center;margin-top:20px;">
+      <a href="/library" class="hero-btn-outline">Explore All 10 Typologies in Threat Library →</a>
+    </div>
+  </section>
+
+  <!-- Call to action footer banner -->
+  <section class="ft sq-reveal">
+    <h2>Ready to train your instincts?</h2>
+    <p>135 real scenarios. 5 interactive pilots. Adaptive cognitive pacing.</p>
+    <a class="cta" href="/missions">Enter Mission Cockpit</a>
+  </section>
+</div>
+
+<!-- Shared Footer -->
+<footer class="sq-footer" id="mainFooter">
+  <div class="sq-footer-grid">
+    <div class="sq-footer-col">
+      <h4>ScamQuest Cyber Defense</h4>
+      <p>
+        Interactive National Cyber-Fraud Awareness & Simulation Platform. Built with Cognitive Bayesian Knowledge Tracing (CBKT) on real Indian cyber-fraud typologies to train critical defensive instincts.
+      </p>
+      <div class="sq-footer-badge">
+        <span>🛡 Aligned with I4C / 1930 Guidance • Offline Resilient</span>
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Navigation</h4>
+      <ul class="sq-footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/missions">Flagship Pilot Missions</a></li>
+        <li><a href="/library#library-scenarios">135 Scenarios Catalog</a></li>
+        <li><a href="/library">Scam Typology Library</a></li>
+        <li><a href="/progress">Cognitive Analytics Radar</a></li>
+        <li><a href="/safety">4 Golden Rules Guide</a></li>
+        <li><a href="/profile">Investigator Profile</a></li>
+        <li><a href="javascript:void(0)" onclick="openVerifyCertModal()">Verify Certificate</a></li>
+      </ul>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>Official Safety Resources</h4>
+      <ul class="sq-footer-links">
+        <li><a href="tel:1930">National Cyber Crime Helpline: <b>1930</b></a></li>
+        <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in (Reporting Portal)</a></li>
+        <li><a href="/safety">Golden Hour Fraud Protocol</a></li>
+      </ul>
+      <div class="sq-helpline-box">
+        <b>Emergency Advisory:</b> Never enter your UPI PIN to receive funds. Law enforcement and banks never issue digital arrests via video calls.
+      </div>
+    </div>
+
+    <div class="sq-footer-col">
+      <h4>System & Integrity</h4>
+      <ul class="sq-system-specs">
+        <li><span>Engine:</span> <span>Deterministic CBKT</span></li>
+        <li><span>Dataset:</span> <span>Adaption AI (135 Scenarios)</span></li>
+        <li><span>Storage:</span> <span>Local SQLite / Offline DB</span></li>
+        <li><span>Privacy:</span> <span>Zero Remote Harvesting</span></li>
+        <li><span>Simulation:</span> <span>NPCI UPI & Telecom Guard</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sq-footer-bottom">
+    <span>© 2026 ScamQuest Project — Built for National Cyber Defense & Awareness.</span>
+    <span>Operational Status: All 100 Missions Online • Port: 8080</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three_fallback.js"></script>
+<script src="shared_nav.js"></script>
+<script>
+// === 3D CYBER HERO ASSEMBLY & INTERACTIVE POINTER TRACKING ===
+(function(){
+  var st = document.getElementById("stage");
+  var cv = document.getElementById("gl");
+  if (!st || !cv) return;
+
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.matchMedia) {
+    try {
+      window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function(e){
+        prefersReducedMotion = e.matches;
+      });
+    } catch(err){}
+  }
+
+  // Pointer state & target tilt angles (tx, ty)
+  var tx = 0, ty = 0;
+  var inView = true;
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      if (entries && entries[0]) inView = entries[0].isIntersecting;
+    }).observe(st);
+  }
+
+  function isVisible() {
+    return !document.hidden && inView;
+  }
+
+  // Pointer tracking handler
+  function handlePointer(e) {
+    if (!st) return;
+    var r = st.getBoundingClientRect();
+    // Normalize relative to stage center (-1 to 1)
+    var normX = (e.clientX - (r.left + r.width / 2)) / (r.width / 2 || 1);
+    var normY = (e.clientY - (r.top + r.height / 2)) / (r.height / 2 || 1);
+    tx = Math.max(-1.2, Math.min(1.2, normX)) * 1.1;
+    ty = Math.max(-1.0, Math.min(1.0, normY)) * 0.7;
+
+    // Ambient highlight tracking on hero section
+    var hero = document.getElementById("home-section");
+    if (hero) {
+      hero.style.setProperty("--pointer-x", (e.clientX - r.left) + "px");
+      hero.style.setProperty("--pointer-y", (e.clientY - r.top) + "px");
+    }
+  }
+
+  function handlePointerLeave() {
+    tx = 0;
+    ty = 0;
+  }
+
+  window.addEventListener("pointermove", handlePointer, { passive: true });
+  window.addEventListener("mousemove", handlePointer, { passive: true });
+  var heroSection = document.getElementById("home-section");
+  if (heroSection) {
+    heroSection.addEventListener("pointerleave", handlePointerLeave);
+    heroSection.addEventListener("mouseleave", handlePointerLeave);
+  }
+
+  // Graceful fallback if Three.js is not loaded
+  if (!window.THREE) {
+    function animateFallback() {
+      requestAnimationFrame(animateFallback);
+      if (!isVisible() || prefersReducedMotion) return;
+      var cube = document.querySelector(".cube");
+      if (cube) {
+        cube.style.transform = "rotateX(" + (-22 + ty * 22) + "deg) rotateY(" + (tx * 32) + "deg)";
+      }
+    }
+    animateFallback();
+    return;
+  }
+
+  // === THREE.JS WEBGL RENDERER INITIALIZATION ===
+  var R;
+  try {
+    R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  } catch(e) {
+    return;
+  }
+
+  var Sc = new THREE.Scene();
+  var Cm = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  Cm.position.z = 5.6;
+
+  // Master 3D Hero Assembly Group
+  var G = new THREE.Group();
+  Sc.add(G);
+
+  // Materials with Crimson + supporting accents palette
+  var m1 = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.85 });
+  var m2 = new THREE.MeshBasicMaterial({ wireframe: true });
+  var m3 = new THREE.MeshBasicMaterial();
+
+  // Core Assembly: Outer Icosahedron, Inner Octahedron, Pulsating Core Sphere
+  var o1 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 1), m1);
+  var o2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), m2);
+  var core = new THREE.Mesh(new THREE.SphereGeometry(0.26, 18, 18), m3);
+  G.add(o1, o2, core);
+
+  // Orbital Rings (Dual Torus)
+  var rm = [], rg = [];
+  for (var i = 0; i < 2; i++) {
+    var mm = new THREE.MeshBasicMaterial();
+    var t = new THREE.Mesh(new THREE.TorusGeometry(2.05 + i * 0.5, 0.014, 8, 140), mm);
+    t.rotation.x = 1.25 + i * 0.5;
+    t.rotation.y = i * 0.7;
+    G.add(t);
+    rm.push(mm);
+    rg.push(t);
+  }
+
+  // Floating Satellites (6 Orbiting Cubes)
+  var sat = new THREE.Group(), sm = [];
+  for (i = 0; i < 6; i++) {
+    var mt = new THREE.MeshBasicMaterial({ wireframe: true });
+    var b = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), mt);
+    var a = (i / 6) * Math.PI * 2;
+    b.position.set(Math.cos(a) * 2.55, Math.sin(a * 2) * 0.4, Math.sin(a) * 2.55);
+    sat.add(b);
+    sm.push(mt);
+  }
+  G.add(sat);
+
+  // Particle Constellation (700 ambient star dust points)
+  var pa = new Float32Array(700 * 3);
+  for (i = 0; i < 700; i++) {
+    var r = 3.4 + Math.random() * 3.2;
+    var a2 = Math.random() * Math.PI * 2;
+    var b2 = Math.acos(2 * Math.random() - 1);
+    pa[i * 3] = r * Math.sin(b2) * Math.cos(a2);
+    pa[i * 3 + 1] = r * Math.sin(b2) * Math.sin(a2);
+    pa[i * 3 + 2] = r * Math.cos(b2);
+  }
+  var pg = new THREE.BufferGeometry();
+  pg.setAttribute("position", new THREE.BufferAttribute(pa, 3));
+  var pm = new THREE.PointsMaterial({ size: 0.035, transparent: true, opacity: 0.8 });
+  var pts = new THREE.Points(pg, pm);
+  Sc.add(pts);
+
+  // Synchronize Colors from Crimson Palette (--g, --r, --c)
+  function syncThemeColors() {
+    var cs = getComputedStyle(document.documentElement);
+    var gHex = (cs.getPropertyValue("--g") || "#ff3b5c").trim();
+    var rHex = (cs.getPropertyValue("--r") || "#ffb020").trim();
+    var cHex = (cs.getPropertyValue("--c") || "#38bdf8").trim();
+
+    var colG = new THREE.Color(gHex);
+    var colR = new THREE.Color(rHex);
+    var colC = new THREE.Color(cHex);
+
+    m1.color = colG; // Outer wireframe icosahedron
+    m2.color = colR; // Inner octahedron
+    m3.color = colG; // Core pulsating sphere
+    if (rm[0]) rm[0].color = colG; // Primary ring
+    if (rm[1]) rm[1].color = colR; // Secondary ring
+    pm.color = colC; // Constellation particles
+    sm.forEach(function(mat, idx) {
+      mat.color = (idx % 3 === 0) ? colG : ((idx % 3 === 1) ? colR : colC);
+    });
+  }
+  syncThemeColors();
+
+  // Responsive Stage Sizing
+  function resizeStage() {
+    var w = st.clientWidth || 380;
+    var h = st.clientHeight || 400;
+    R.setSize(w, h, false);
+    Cm.aspect = w / h;
+    Cm.updateProjectionMatrix();
+  }
+  resizeStage();
+  window.addEventListener("resize", resizeStage);
+
+  // Hide CSS fallback once Three.js is successfully rendering
+  var fb = document.getElementById("fb"); if (fb) fb.style.display = "none";
+
+  // Expose global state for automated verification & DOM testing
+  window.__hero3D = {
+    group: G,
+    renderer: R,
+    getTarget: function() { return { tx: tx, ty: ty }; },
+    getRotation: function() { return { x: G.rotation.x, y: G.rotation.y }; },
+    setTarget: function(x, y) { tx = x; ty = y; },
+    isTabVisible: isVisible
+  };
+
+  // Main Animation Loop with Smooth Easing toward (tx, ty)
+  function anim(time) {
+    requestAnimationFrame(anim);
+    if (!isVisible()) return;
+
+    if (prefersReducedMotion) {
+      G.rotation.x = 0;
+      G.rotation.y = 0;
+      R.render(Sc, Cm);
+      return;
+    }
+
+    var t = (time || 0) * 0.001;
+    // Cyber Orbital Rotations
+    o1.rotation.y = t * 0.3;
+    o1.rotation.x = t * 0.15;
+    o2.rotation.y = -t * 0.8;
+    o2.rotation.z = t * 0.4;
+    core.scale.setScalar(1 + 0.25 * Math.sin(t * 3));
+    sat.rotation.y = t * 0.5;
+    if (rg[0]) rg[0].rotation.z = t * 0.4;
+    if (rg[1]) rg[1].rotation.z = -t * 0.6;
+    pts.rotation.y = t * 0.05;
+
+    // Smooth Interactive Pointer Tilt Easing toward (tx, ty)
+    G.rotation.y += (tx - G.rotation.y) * 0.05;
+    G.rotation.x += (ty - G.rotation.x) * 0.05;
+
+    R.render(Sc, Cm);
+  }
+  requestAnimationFrame(anim);
+})();
+
+// === SCROLL PROGRESS BAR ===
+window.addEventListener("scroll", function(){
+  var spb = document.getElementById("spb");
+  if(!spb) return;
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  if(h > 0){
+    spb.style.width = (window.scrollY / h * 100) + "%";
+  }
+});
+</script>
+</body>
+</html>
