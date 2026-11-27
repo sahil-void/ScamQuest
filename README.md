@@ -13,8 +13,7 @@ Instead of giving every player the same quiz, ScamQuest **learns how each player
 | What | Link |
 |---|---|
 | 📊 Adaption dataset dashboard | https://recognizing-cyber-fraud-tactics-in-india.adaptionlabs.app |
-| 🎥 Demo video | _add your YouTube link here_ |
-| 📑 Presentation | _add link here (optional)_ |
+
 
 ---
 
