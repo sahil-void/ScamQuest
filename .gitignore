@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+
+
+ 
+# ScamQuest: local database is created automatically on first run
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+ 
+# Server logs
+*.log
+ 
+# Secrets (never commit API keys)
+.env
+*.key
+ 
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+ 
+
